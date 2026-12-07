@@ -1,4 +1,4 @@
-# Run to DSE - index.html (第一步)
+# Run to DSE
 
 <!DOCTYPE html>
 <html lang="zh-HK">
@@ -73,18 +73,11 @@ body{display:block;padding:8px 0}
 .exam-sheet{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:8px;font-size:11.5px;line-height:1.5}
 .exam-row{display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding:3px 0}
 .exam-total-box{background:#fef9c3;border:2px solid #ca8a04;border-radius:4px;padding:6px;margin-top:6px;text-align:center;font-weight:900;font-size:14px;color:#854d0e}
-#ending-view{background:#0f172a;color:#f8fafc;gap:8px}
+#ending-view{background:#0f172a;color:#f8fafc;gap:7px}
 .rank-banner{background:#1e293b;border:3px solid #facc15;border-radius:8px;padding:8px;text-align:center}
 .rank-letter{font-family:'Press Start 2P',monospace;font-size:26px;color:#facc15;text-shadow:3px 3px 0 #b45309}
-.happiness-reveal{background:linear-gradient(160deg,#2e1065,#1e1b4b);border:3px solid #c084fc;border-radius:10px;padding:10px;box-shadow:0 0 16px rgba(192,132,252,.35)}
-.happy-hero-banner{background:rgba(15,23,42,.75);border:2px solid #a855f7;border-radius:8px;padding:8px;text-align:center;margin-bottom:7px}
-.happy-big-score{font-family:'Press Start 2P',monospace;font-size:24px;color:#fde047;text-shadow:2px 2px 0 #7e22ce;display:block;margin:3px 0}
-.happy-tier-tag{display:inline-block;background:#a855f7;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:12px}
-.crisis-badge{display:inline-block;background:#dc2626;color:#fff;font-size:10px;font-weight:900;padding:2px 6px;border-radius:4px;margin-top:4px}
-.psy-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
-.psy-bar-card{background:rgba(15,23,42,.65);border:1px solid #6366f1;border-radius:5px;padding:4px 5px;text-align:center;font-size:10px;color:#cbd5e1}
-.psy-bar-card b{display:block;font-size:11.5px;color:#fff;margin-top:1px}
-.reality-box{background:#0f172a;border:1px solid #6366f1;border-radius:6px;padding:7px 8px;margin-top:6px;font-size:11px;color:#e0e7ff;line-height:1.5}
+.happiness-reveal{background:#1e1b4b;border:3px solid #a855f7;border-radius:8px;padding:8px 9px}
+.reality-box{background:#0f172a;border:1px solid #6366f1;border-radius:6px;padding:6px 8px;margin-top:5px;font-size:11px;color:#e0e7ff;line-height:1.45}
 .reality-box b{color:#fde047}
 .motto-footer{text-align:center;font-size:10.5px;color:#fcd34d;font-weight:700;line-height:1.4;padding:4px 6px;border-top:1px dashed #334155}
 #controls-deck{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px;gap:6px}
@@ -140,7 +133,7 @@ body{display:block;padding:8px 0}
           <div class="map-building-spot" style="bottom:5px;right:9%" onclick="clickBuildingSpot('TUTOR')"><canvas id="bldg-canvas-TUTOR" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">補習社</span></div>
           <canvas id="map-player-sprite" width="14" height="18" style="left:47%;top:42%"></canvas>
         </div>
-        <div class="pkmn-box" id="map-dialog" style="min-height:50px;font-size:11.5px;line-height:1.35">準備好迎接新學年！點擊建築物規劃備戰。</div>
+        <div class="pkmn-box" id="map-dialog" style="min-height:50px;font-size:11.5px;line-height:1.35">中五暑假開始！距離 DSE 仲有 300 日。</div>
         <div id="map-quick-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
       </div>
 
@@ -185,17 +178,11 @@ body{display:block;padding:8px 0}
       </div>
 
       <div id="ending-view" class="view-panel">
-        <div class="rank-banner"><div style="font-size:10.5px;color:#94a3b8;font-weight:700">300 日人生平衡度最終評價</div><div class="rank-letter" id="end-rank">S RANK</div><div style="font-size:14px;font-weight:900;color:#fff;margin-top:2px" id="end-title">無悔追夢者</div></div>
+        <div class="rank-banner"><div style="font-size:10.5px;color:#94a3b8;font-weight:700">人生無悔度最終評價</div><div class="rank-letter" id="end-rank">S RANK</div><div style="font-size:14px;font-weight:900;color:#fff;margin-top:2px" id="end-title">無悔追夢者</div></div>
         <div class="pkmn-box" style="color:#0f172a;font-size:11.5px;line-height:1.4;white-space:pre-line" id="end-summary"></div>
         <div class="happiness-reveal">
-          <div class="happy-hero-banner">
-            <div style="font-size:11.5px;font-weight:900;color:#e9d5ff">🎭 心理報告：你這 300 日真的快樂嗎？</div>
-            <span class="happy-big-score" id="end-happy-val">88%</span>
-            <div><span class="happy-tier-tag" id="end-happy-tier">✨ 內心豐盈</span></div>
-            <div id="end-crisis-badge-slot"></div>
-          </div>
-          <div class="psy-bars" id="end-psy-bars"></div>
-          <div style="font-size:11px;color:#f1f5f9;line-height:1.45;white-space:pre-line" id="end-happy-desc"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:900;color:#e9d5ff">🎭 心理報告：你這 300 日真的快樂嗎？</span><span style="font-size:14px;font-weight:900;color:#facc15" id="end-happy-val">88%</span></div>
+          <div style="font-size:11px;color:#f1f5f9;line-height:1.4;white-space:pre-line" id="end-happy-desc"></div>
           <div class="reality-box" id="end-reality-fixed"></div>
           <div class="reality-box" id="end-reality-match"></div>
         </div>
@@ -210,6 +197,550 @@ body{display:block;padding:8px 0}
     <div class="ab-buttons"><button class="ab-btn btn-b" onclick="handleBtnB()">B</button><button class="ab-btn" onclick="handleBtnA()">A</button></div>
   </div>
 </div>
-<script src="game.js"></script>
+
+<script>
+let soundEnabled=true,audioCtx=null;
+function playTone(f,t='square',d=.08,v=.06){if(!soundEnabled)return;try{if(!audioCtx){const A=window.AudioContext||window.webkitAudioContext;if(A)audioCtx=new A()}if(!audioCtx)return;if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.setValueAtTime(f,audioCtx.currentTime);g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch(e){}}
+function sfxSelect(){playTone(660)}function sfxConfirm(){playTone(523);setTimeout(()=>playTone(784,'square',.1),60)}function sfxAlert(){playTone(880,'sawtooth');setTimeout(()=>playTone(440,'sawtooth',.14),80)}function sfxHit(){playTone(160,'sawtooth',.15,.1)}
+function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('sound-btn').innerText=soundEnabled?'🔊 音效: 開':'🔇 音效: 關'}
+
+const BUILDINGS=[
+  {id:'HOME',name:'屋企',x:2,y:2,desc:'返屋企瞓覺休息或在家溫書'},
+  {id:'LIBRARY',name:'自修室',x:8,y:2,desc:'免費冷氣自修室！專注操卷提升預測分'},
+  {id:'TUTOR',name:'補習社',x:8,y:7,desc:'課金報讀皇牌精讀班 ($450/期)'},
+  {id:'SHOP',name:'便利店',x:2,y:7,desc:'買齋啡補精神、食健康餐，或打兼職賺錢'}
+];
+
+const state={daysLeft:300,score:13.5,willpower:65,stamina:65,health:75,money:500,happiness:55,pastPaperCount:0,tutorCount:0,tags:new Set(),tagLabels:{},family:{},subjectLoad:null,milestonesDone:new Set(),jupasSubmitted:false,jupasChoices:[],eappApplied:false,eappProgram:null,goal:null,jupasA1Forced:false,playerPos:{x:5,y:4},stepCount:0,currentView:'title-view',battleContext:null,usedEvents:new Set()};
+
+const FAMILY_POOLS={
+  econ:[
+    {tag:'ECON_POOR',weight:49,probLabel:'全港約 49%',initMoney:120,titlePart:'基層拮据',descPart:'屋企經濟緊絀（開局 $120），補習同升學開支要靠自己精打細算或兼職賺取。',happyMod:-4,hpMod:-8,stamMod:-5,scoreMod:-.5},
+    {tag:'ECON_MIDDLE',weight:41,probLabel:'全港約 41%',initMoney:650,titlePart:'中產小康',descPart:'家境尚算平穩（開局 $650），足以應付基本溫書參考書開支。',happyMod:0,hpMod:0,stamMod:0,scoreMod:0},
+    {tag:'ECON_RICH',weight:10,probLabel:'全港約 10%',initMoney:2800,titlePart:'優渥富裕',descPart:'物質資源充裕（開局 $2,800），補習天王課程同參考書唔使愁。',happyMod:5,hpMod:8,stamMod:5,scoreMod:1.5}
+  ],
+  style:[
+    {tag:'STYLE_HELICOPTER',weight:26,badge:'高壓干預型',titlePart:'直昇機監控家庭',descPart:'父母對你嘅前途極度焦慮，習慣事事干預，隨時突擊檢查你嘅溫書進度同 JUPAS 志願。',happyMod:-7,willMod:-15,stamMod:-10},
+    {tag:'STYLE_PRAGMATIC',weight:28,badge:'務實導向型',titlePart:'講求實際家庭',descPart:'父母作風務實，唔會盲目逼你讀神科，但非常重視你將來養唔養得起自己。',happyMod:0,willMod:0,stamMod:0},
+    {tag:'STYLE_LEGACY',weight:14,badge:'期望包袱型',titlePart:'重視面子傳統家庭',descPart:'屋企人好在意親戚世叔伯點睇你入邊間大學、讀邊科，無形期望重如泰山。',happyMod:-4,willMod:-10,stamMod:-5},
+    {tag:'STYLE_SUPPORTIVE',weight:18,badge:'開明支持型',titlePart:'開明體諒家庭',descPart:'父母尊重你嘅個人志向，深信行行出狀元，會喺背後默默支持你。',happyMod:8,willMod:12,stamMod:8},
+    {tag:'STYLE_NEGLECT',weight:14,badge:'冷漠放任型',titlePart:'各自顧各自冷漠家庭',descPart:'父母對你嘅學業同選科完全不聞不問，零干預亦零情緒價值，全靠你自己硬撐。',happyMod:-8,willMod:-5,stamMod:-6}
+  ],
+  env:[
+    {tag:'ENV_CROWDED',weight:35,descPart:'屋企空間狹窄嘈吵，喺屋企好難專心溫書。',happyMod:-5,hpMod:-6,stamMod:-8},
+    {tag:'ENV_NORMAL',weight:45,descPart:'居住環境一般，有基本書檯可以溫習。',happyMod:0,hpMod:0,stamMod:0},
+    {tag:'ENV_SPACIOUS',weight:20,descPart:'你有自己嘅寧靜大房，喺屋企溫書效率相當唔錯。',happyMod:5,hpMod:5,stamMod:8}
+  ],
+  dyn:[
+    {tag:'DYN_HARMONY',weight:52,descPart:'',happyMod:4,willMod:0,hpMod:4},
+    {tag:'DYN_SIBLING',weight:30,descPart:'加上屋企有細佬要照顧，間中要分心處理家務。',happyMod:-1,willMod:5,stamMod:-6},
+    {tag:'DYN_SINGLE',weight:18,descPart:'父母工時長少在家，你比同齡人更早學識獨立。',happyMod:-2,willMod:8,hpMod:-5}
+  ]
+};
+
+const SUBJECT_LOADS=[
+  {id:'LOAD_3X',weight:35,name:'3X（三科選修）',desc:'中五修讀三科選修，知識面廣但溫書工作量極大。',stamMod:-5,scoreMod:.5},
+  {id:'LOAD_2X_APL',weight:25,name:'2X + ApL（兩科選修＋應用學習）',desc:'除兩科選修外，另修讀應用學習課程（ApL），兼顧實務技能。',stamMod:-2,scoreMod:.2},
+  {id:'LOAD_2X',weight:40,name:'2X（兩科選修）',desc:'標準兩科選修配置（已達最低選修要求，中六無法再 Drop 科）。',stamMod:2,scoreMod:0}
+];
+
+const JUPAS_PROGRAMS=[
+  {id:'HKU_MBBS',uni:'港大 HKU',name:'內外全科醫學士 (MBBS)',reqScore:33,category:'PRESTIGE',label:'港大醫科'},
+  {id:'CUHK_MBCHB',uni:'中大 CUHK',name:'內外全科醫學士 (環球醫學)',reqScore:33,category:'PRESTIGE',label:'中大醫科'},
+  {id:'HKUST_GBUS',uni:'科大 HKUST',name:'環球商業管理 (GBUS)',reqScore:31,category:'PRESTIGE',label:'科大環商'},
+  {id:'HKU_LLB',uni:'港大 HKU',name:'法學士 (LLB)',reqScore:29,category:'PRESTIGE',label:'港大法律'},
+  {id:'CUHK_QFIN',uni:'中大 CUHK',name:'計量金融學及風險管理科學',reqScore:29,category:'PRESTIGE',label:'中大計量金融'},
+  {id:'POLYU_PHYSIO',uni:'理大 PolyU',name:'物理治療學 (榮譽) 理學士',reqScore:28,category:'PRAGMATIC',label:'理大物理治療'},
+  {id:'HKUST_CS',uni:'科大 HKUST',name:'計算機科學 / 數據科學',reqScore:26,category:'PRAGMATIC',label:'科大CS'},
+  {id:'HKU_ARCH',uni:'港大 HKU',name:'建築學文學士',reqScore:26,category:'BALANCED',label:'港大建築'},
+  {id:'HKU_SOCSCI',uni:'港大 HKU',name:'社會科學學士（心理 / 政治 / 社會學）',reqScore:25,category:'BALANCED',label:'港大社科'},
+  {id:'CUHK_NURS',uni:'中大 CUHK',name:'護理學學士',reqScore:24,category:'PRAGMATIC',label:'中大護理'},
+  {id:'HKU_BSW',uni:'港大 HKU',name:'社會工作學學士 (BSW)',reqScore:24,category:'BALANCED',label:'港大社工'},
+  {id:'CUHK_COMM',uni:'中大 CUHK',name:'新聞與傳播學',reqScore:24,category:'BALANCED',label:'中大新傳'},
+  {id:'HKU_ARTS',uni:'港大 HKU',name:'文學士（歷史 / 哲學 / 語言學）',reqScore:23,category:'PASSION',label:'港大文學院'},
+  {id:'CUHK_SCI_ENG',uni:'中大 CUHK',name:'理學 / 工程學大類收生',reqScore:22,category:'PRAGMATIC',label:'中大理工程'},
+  {id:'HKBU_BSW',uni:'浸大 HKBU',name:'社會工作學士 (榮譽)',reqScore:22,category:'BALANCED',label:'浸大社工'},
+  {id:'CITYU_SCM',uni:'城大 CityU',name:'創意媒體 / 設計學學士',reqScore:22,category:'PASSION',label:'城大創意媒體'},
+  {id:'EDUHK_LANG',uni:'教大 EdUHK',name:'中國語文 / 英國語文教育榮譽學士',reqScore:22,category:'BALANCED',label:'教大語文教育'},
+  {id:'EDUHK_STEM',uni:'教大 EdUHK',name:'數學 / 科學教育榮譽學士',reqScore:21,category:'BALANCED',label:'教大數理教育'},
+  {id:'HKBU_VA',uni:'浸大 HKBU',name:'視覺藝術 / 電影電視學士',reqScore:20,category:'PASSION',label:'浸大視藝電影'},
+  {id:'CITYU_BBA',uni:'城大 CityU',name:'工商管理學士 (BBA)',reqScore:20,category:'PRAGMATIC',label:'城大BBA'},
+  {id:'LINGU_SOCSCI',uni:'嶺大 LingU',name:'社會科學（心理 / 公共政策）/ 文化研究',reqScore:19,category:'PASSION',label:'嶺大社科文研'},
+  {id:'SSSDP_NURS',uni:'都大/東華 SSSDP',name:'護理學 (榮譽) 健康科學學士',reqScore:17,category:'PRAGMATIC',label:'SSSDP護理'}
+];
+
+const JUPAS_SLOTS=[
+  {code:'A1',band:'A',label:'🥇 Band A1（首選夢想志願）',defaultIdx:15},
+  {code:'A2',band:'A',label:'🥈 Band A2（次選核心志願）',defaultIdx:11},
+  {code:'A3',band:'A',label:'🥉 Band A3（Band A 穩陣線）',defaultIdx:14},
+  {code:'B',band:'B',label:'🔹 Band B（第四志願：中堅選擇）',defaultIdx:19},
+  {code:'C',band:'C',label:'🛡️ Band C（第五志願：安全網防線）',defaultIdx:21}
+];
+
+const EAPP_PROGRAMS=[
+  {id:'HSU_BBA_COMM',inst:'恒大 HSUHK',name:'新聞及傳播 / 工商管理自資學士',type:'SELF_DEGREE',reqScore:16,label:'恒大自資學士'},
+  {id:'SYU_SW_PSY',inst:'樹仁 SYU',name:'社會工作 / 輔導及心理學自資學士',type:'SELF_DEGREE',reqScore:17,label:'樹仁社工心理'},
+  {id:'HKCC_DESIGN',inst:'理大 HKCC',name:'設計學 / 傳理及數碼媒體副學士',type:'ASSO_HD',reqScore:12,label:'HKCC設計傳理'},
+  {id:'HKCC_SOCSCI',inst:'理大 HKCC',name:'社會科學 / 護理健康學副學士',type:'ASSO_HD',reqScore:12,label:'HKCC社科健康'},
+  {id:'SPACE_ARTS',inst:'港大附屬學院',name:'文學 / 社會科學 / 工商管理副學士',type:'ASSO_HD',reqScore:12,label:'SPACE副學士'},
+  {id:'IVE_IT_ENG',inst:'IVE 專業教育學院',name:'軟件工程 / 工程學高級文憑 (HD)',type:'ASSO_HD',reqScore:10,label:'IVE工程HD'}
+];
+
+function calcParentPersuadeChance(){
+  let c=35;
+  if(state.tags.has('ACT_SELF_FUNDED'))c+=40;else if(state.tags.has('ACT_PARTTIME'))c+=18;
+  if(state.tags.has('STATE_MENTOR'))c+=18;if(state.tags.has('ACT_PORTFOLIO'))c+=15;if(state.willpower>=80)c+=12;
+  if(state.health<40)c-=20;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))c-=22;
+  if(state.tags.has('ACT_TUTOR_DEBT'))c-=15;if(state.tags.has('STYLE_HELICOPTER'))c-=12;
+  return Math.min(95,Math.max(10,Math.round(c)));
+}
+
+const EVENT_DECK=[
+  {id:'EVT_JUPAS_CHECK',title:'❗ 深夜突襲：直昇機家長查閱 JUPAS！',condition:()=>state.jupasSubmitted&&state.goal&&state.daysLeft<=195&&state.daysLeft>=75&&state.tags.has('STYLE_HELICOPTER')&&!state.usedEvents.has('EVT_JUPAS_CHECK'),weight:()=>(state.goal&&state.goal.category==='PASSION')?100:((state.goal&&state.goal.category==='BALANCED')?75:15),desc:()=>`遞交 JUPAS 後，父母突然要求登入你個 Account 檢查！見到你 Band A1 竟然填咗【${state.goal.uni} ${state.goal.name}】，父母當場黑面：「讀呢科出嚟點搵食？即刻同我改！」`,choices:[
+    {text:()=>`🔥 企硬爭取保留志願：「我自己人生我自己負責！」（說服成功率：${calcParentPersuadeChance()}%）`,effect:()=>{if(Math.random()*100<calcParentPersuadeChance()){addTag('STATE_COLDWAR','❄️家庭冷戰');modifyStats({will:8,happy:-3});afterEventReturn('✅【爭取成功】你嘅理據同底氣令父母無言以對，成功守住 Band A1！但屋企氣氛陷入冷戰。')}else{state.jupasA1Forced=true;modifyStats({will:-32,happy:-12});afterEventReturn('❌【反對無效】父母以斷絕學費支援強硬施壓，你最終反對無效，被迫喺螢幕前將 Band A1 改為穩定專科……')}}},
+    {text:'🎭 陽奉陰違：當面改做神科，轉頭自己上網改返首選科',effect:()=>{addTag('ACT_SECRET_JUPAS','🤫偷改JUPAS');modifyStats({will:-5,happy:-4});afterEventReturn('你暫時過咗骨，但放榜嗰日如果穿煲將迎來更大風暴……')}},
+    {text:'😔 無奈屈服：喺父母監視下改報「穩定賺錢專科」',effect:()=>{state.jupasA1Forced=true;modifyStats({will:-26,happy:-10});afterEventReturn('你撳咗確認更改，父母滿意離開，但你望住螢幕覺得好空虛。')}}
+  ]},
+  {id:'EVT_NEGLECT_SILENCE',title:'🚪 客廳嘅沉默：無人過問嘅成績表',condition:()=>state.daysLeft<=170&&state.tags.has('STYLE_NEGLECT')&&!state.usedEvents.has('EVT_NEGLECT_SILENCE'),weight:()=>95,desc:()=>'派發校內評估與 JUPAS 確認信當晚，父母返到屋企只係掃咗一眼就各自入房睇電話，由頭到尾無問過一句你報咗咩科、辛唔辛苦。',choices:[
+    {text:'🥀 感到失落，但明白只能靠自己為前途負責',effect:()=>{addTag('TAG_SELF_RELIANT','🧭孤身前行');modifyStats({will:6,stam:-10,happy:-6});afterEventReturn('無人干預代表絕對自由，亦代表無人兜底。')}},
+    {text:'🧑‍🏫 搵學校社工或老師傾訴，尋找外界情緒支援',effect:()=>{addTag('STATE_MENTOR','🌟師長力撐');modifyStats({stam:8,happy:6});afterEventReturn('老師耐心聽完你嘅想法並給予肯定，令你唔再孤軍作戰。')}}
+  ]},
+  {id:'EVT_LEGACY_DINNER',title:'🏛️ 家族飯局：世叔伯嘅「順便關照」',condition:()=>state.jupasSubmitted&&state.goal&&state.daysLeft<=190&&state.tags.has('STYLE_LEGACY')&&!state.usedEvents.has('EVT_LEGACY_DINNER'),weight:()=>(state.goal&&state.goal.category!=='PRESTIGE')?95:25,desc:()=>`家族飯局上，做醫生嘅世叔伯笑住講：「聽你阿爸講你今年考 DSE，我已經同醫學院嗰邊打咗招呼，到時實關照你！」全檯親戚望住你。`,choices:[
+    {text:()=>`🗣️ 當眾禮貌澄清：「多謝世叔伯，但我 A1 報咗${state.goal?state.goal.label:'心儀學科'}。」`,effect:()=>{addTag('STATE_COLDWAR','❄️家族壓力');modifyStats({will:8,stam:-10,happy:-2});afterEventReturn('全場靜咗三秒，父母面色好難看，但你講出咗心底話。')}},
+    {text:'🤐 含糊微笑帶過，唔敢當場落父母面',effect:()=>{modifyStats({will:-15,stam:-10,happy:-6});afterEventReturn('你吞返句說話落肚，家族期望嘅無形重擔令你更壓抑。')}}
+  ]},
+  {id:'EVT_POOR_EMERGENCY',title:'💸 突發開支：屋企雪櫃壞咗要急換',condition:()=>state.daysLeft<=225&&state.tags.has('ECON_POOR')&&!state.usedEvents.has('EVT_POOR_EMERGENCY'),weight:()=>85,desc:()=>'放學返到屋企，發現部用咗十幾年嘅雪櫃壞咗，屋企人正為幾千蚊維修費發愁。',choices:[
+    {text:'🤝 拎出自己兼職賺返嚟嘅 $350 幫補屋企',reqTag:'ACT_PARTTIME',effect:()=>{addTag('TAG_FILIAL','❤️體恤家庭');modifyStats({money:-350,will:6,happy:8});afterEventReturn('父母好感動你咁生性，屋企氣氛變得好溫暖！')}},
+    {text:'📖 更加發奮免費溫書，希望將來改善屋企生活',effect:()=>{modifyStats({score:1.6,stam:-14,happy:-2});afterEventReturn('你將無力感化為動力，喺自修室留到最後一刻先走。')}}
+  ]},
+  {id:'EVT_CNY_RELATIVES',title:'🧧 農曆新年：親戚拜年連環追問',condition:()=>state.daysLeft<=105&&state.daysLeft>=65&&!state.usedEvents.has('EVT_CNY_RELATIVES'),weight:()=>85,desc:()=>'大年初二親戚拜年，三姑六婆圍住問：「聽講你今年考 DSE 喎！穩唔穩入三大呀？唔好揀埋啲冷門科呀！」',choices:[
+    {text:'😊 禮貌微笑：「多謝關心，我已經排好自己心儀嘅 JUPAS 志願啦。」',effect:()=>{modifyStats({will:5,stam:-8,happy:3});afterEventReturn('你得體地化解咗親戚攻勢，繼續保持自己嘅備戰節奏。')}},
+    {text:'📚 借口要操卷匿入房溫書避開人群',effect:()=>{modifyStats({score:1.5,stam:-10,happy:-1});afterEventReturn('你避開咗嘈吵客廳，趁假期靜靜做完一份閱讀理解。')}}
+  ]},
+  {id:'EVT_SUPPORTIVE_SOUP',title:'🍲 深夜溫書時嘅一碗愛心湯水',condition:()=>state.daysLeft<=120&&state.tags.has('STYLE_SUPPORTIVE')&&!state.usedEvents.has('EVT_SUPPORTIVE_SOUP'),weight:()=>85,desc:()=>'凌晨一點，屋企人輕手輕腳擺低一碗熱辣辣嘅湯水：「唔好溫得太夜呀，無論考成點，我哋都支持你行自己鍾意嘅路。」',choices:[
+    {text:'🥰 飲晒碗湯，多謝屋企人體諒',effect:()=>{modifyStats({hp:12,stam:12,will:6,happy:8});afterEventReturn('暖意湧上心頭，你感覺自己充滿力量！')}}
+  ]}
+];
+
+function drawPixelStudent(c,x,y,f=0){c.fillStyle='rgba(15,23,42,.35)';c.fillRect(x+1,y+16,10,2);c.fillStyle='#0f172a';c.fillRect(x+2,y,7,3);c.fillStyle='#fde68a';c.fillRect(x+3,y+3,6,4);c.fillStyle='#fff';c.fillRect(x+2,y+7,7,6);c.fillStyle='#dc2626';c.fillRect(x+6,y+7,2,4);c.fillStyle='#1e3a8a';c.fillRect(x-1,y+7,3,6);c.fillStyle='#1e293b';if(f%2===0){c.fillRect(x+1,y+13,3,4);c.fillRect(x+6,y+12,4,3)}else{c.fillRect(x+2,y+12,4,3);c.fillRect(x+6,y+13,3,4)}}
+function drawPixelBuilding(c,t,x,y){c.fillStyle='#0f172a';c.fillRect(x-1,y+3,38,22);if(t==='HOME'){c.fillStyle='#f8fafc';c.fillRect(x,y+4,36,20);c.fillStyle='#dc2626';c.fillRect(x-2,y+1,40,4);c.fillStyle='#0f172a';c.fillRect(x+15,y+14,6,10);c.fillStyle='#38bdf8';c.fillRect(x+4,y+8,7,6);c.fillRect(x+25,y+8,7,6)}else if(t==='LIBRARY'){c.fillStyle='#e2e8f0';c.fillRect(x,y+4,36,20);c.fillStyle='#1d4ed8';c.fillRect(x-2,y+1,40,4);c.fillStyle='#facc15';c.fillRect(x+15,y+6,6,6);c.fillStyle='#0f172a';c.fillRect(x+17,y+7,1,3);c.fillRect(x+17,y+9,3,1);c.fillRect(x+14,y+15,8,9)}else if(t==='TUTOR'){c.fillStyle='#312e81';c.fillRect(x,y+2,36,22);c.fillStyle='#60a5fa';for(let w=3;w<=27;w+=8){c.fillRect(x+w,y+11,5,4);c.fillRect(x+w,y+17,5,4)}c.fillStyle='#facc15';c.fillRect(x+2,y+4,32,5);c.fillStyle='#dc2626';c.fillRect(x+5,y+5,4,3);c.fillRect(x+12,y+5,4,3);c.fillRect(x+19,y+5,4,3)}else{c.fillStyle='#fef3c7';c.fillRect(x,y+4,36,20);c.fillStyle='#ea580c';c.fillRect(x-1,y+2,38,4);c.fillStyle='#16a34a';c.fillRect(x-1,y+6,38,2);c.fillStyle='#38bdf8';c.fillRect(x+3,y+10,18,9);c.fillStyle='#0f172a';c.fillRect(x+24,y+11,8,13)}}
+
+function initAllPixelSprites(){try{const tc=document.getElementById('title-pixel-art');if(tc){const c=tc.getContext('2d');c.imageSmoothingEnabled=false;c.fillStyle='#60a5fa';c.fillRect(0,0,110,44);c.fillStyle='#fff';c.fillRect(12,8,18,5);c.fillRect(76,11,20,5);c.fillStyle='#93c5fd';c.fillRect(6,22,14,22);c.fillRect(24,16,12,28);c.fillRect(72,18,15,26);c.fillRect(91,24,13,20);c.fillStyle='#f8fafc';c.fillRect(42,14,26,30);c.fillStyle='#dc2626';c.fillRect(40,11,30,4);c.fillStyle='#0f172a';c.fillRect(51,32,8,12);c.fillStyle='#facc15';c.fillRect(52,19,6,6);c.fillStyle='#306230';c.fillRect(0,44,110,20);c.fillStyle='#cbd5e1';c.fillRect(0,46,110,12);c.fillStyle='#facc15';for(let x=4;x<110;x+=14)c.fillRect(x,51,8,2);drawPixelStudent(c,22,35,0)}['HOME','LIBRARY','TUTOR','SHOP'].forEach(t=>{const el=document.getElementById(`bldg-canvas-${t}`);if(el){const c=el.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,el.width,el.height);drawPixelBuilding(c,t,2,0)}});renderMapPlayerSprite()}catch(e){}}
+function renderMapPlayerSprite(){const p=document.getElementById('map-player-sprite');if(!p)return;const c=p.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,p.width,p.height);drawPixelStudent(c,2,0,state.stepCount);p.style.left=`${Math.round((state.playerPos.x/10)*86+3)}%`;p.style.top=`${Math.round((state.playerPos.y/9)*76+4)}%`}
+
+function renderBattleSprites(isExam){
+  const p=document.getElementById('player-sprite-canvas'),e=document.getElementById('enemy-sprite-canvas');if(!p||!e)return;
+  const pc=p.getContext('2d');pc.imageSmoothingEnabled=false;pc.clearRect(0,0,42,42);pc.save();pc.scale(2,2);drawPixelStudent(pc,4,2,0);pc.restore();
+  const ec=e.getContext('2d');ec.imageSmoothingEnabled=false;ec.clearRect(0,0,42,42);ec.save();ec.scale(2,2);
+  if(isExam){ec.fillStyle='#0f172a';ec.fillRect(4,1,13,17);ec.fillStyle='#fff';ec.fillRect(5,2,11,15);ec.fillStyle='#dc2626';ec.fillRect(7,4,7,2);ec.fillStyle='#334155';ec.fillRect(7,8,7,1);ec.fillRect(7,11,7,1);ec.fillRect(7,14,5,1)}
+  else{ec.fillStyle='#334155';ec.fillRect(6,1,9,5);ec.fillStyle='#fde68a';ec.fillRect(7,4,7,5);ec.fillStyle='#0f172a';ec.fillRect(8,6,2,1);ec.fillRect(11,6,2,1);ec.fillStyle='#7c2d12';ec.fillRect(5,9,11,6);ec.fillStyle='#1e293b';ec.fillRect(6,15,9,4)}
+  ec.restore();
+}
+
+window.addEventListener('DOMContentLoaded',initAllPixelSprites);setTimeout(initAllPixelSprites,50);
+function weightedRandomPick(a){const t=a.reduce((s,i)=>s+i.weight,0);let r=Math.random()*t;for(const i of a){if(r<i.weight)return i;r-=i.weight}return a[a.length-1]}
+function addTag(t,l){state.tags.add(t);state.tagLabels[t]=l;renderTags()}
+function removeTag(t){state.tags.delete(t);delete state.tagLabels[t];renderTags()}
+function renderTags(){const r=document.getElementById('tags-ribbon');r.innerHTML='';const h=['ECON_POOR','ECON_MIDDLE','ECON_RICH','STYLE_HELICOPTER','STYLE_LEGACY','STYLE_PRAGMATIC','STYLE_SUPPORTIVE','STYLE_NEGLECT','ENV_CROWDED','ENV_NORMAL','ENV_SPACIOUS','DYN_SIBLING','DYN_SINGLE','DYN_HARMONY'];state.tags.forEach(t=>{if(h.includes(t))return;const s=document.createElement('span');s.className='tag-chip '+(t==='FAMILY_ARCHETYPE'?'bg-tag':(t.startsWith('ACT_')||t.startsWith('GOAL_')||t.startsWith('TAG_')?'act-tag':'state-tag'));s.innerText=state.tagLabels[t]||t;r.appendChild(s)})}
+
+function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
+  if(score>0){if(state.stamina>=75)score*=1.15;else if(state.stamina<30)score*=.65;if(state.tags.has('ENV_SPACIOUS'))score*=1.08}
+  if(stam<0&&state.health>=80)stam*=.85;
+  if(will<0){if(state.health<35)will*=1.35;if(state.tags.has('ACT_SELF_FUNDED')||state.tags.has('ACT_PARTTIME'))will*=.75}
+  state.score=Math.min(35,Math.max(5,Number((state.score+score).toFixed(1))));
+  state.willpower=Math.min(100,Math.max(0,Math.round(state.willpower+will)));
+  state.stamina=Math.min(100,Math.max(0,Math.round(state.stamina+stam)));
+  state.health=Math.min(100,Math.max(0,Math.round(state.health+hp)));
+  state.money=Math.max(0,Math.round(state.money+money));
+  let hd=happy;
+  if(state.stamina<30)hd-=1;
+  if(state.health<35)hd-=1;
+  if(state.tags.has('STATE_COLDWAR')&&Math.random()<.5)hd-=1;
+  if(state.stamina>=75&&state.health>=75&&state.happiness<88)hd+=1;
+  if(state.goal&&state.score>=state.goal.reqScore&&state.happiness<92)hd+=1;
+  state.happiness=Math.min(110,Math.max(15,Math.round(state.happiness+hd)));
+  if(days>0){state.daysLeft=Math.max(0,state.daysLeft-days);if(state.stamina<25){state.health=Math.max(5,state.health-Math.ceil(days*.6));addTag('STATE_BURNOUT','⚠️腦閉塞爆煲')}else removeTag('STATE_BURNOUT')}
+  updateHUD();
+}
+
+function updateHUD(){
+  document.getElementById('hud-day').innerText=`倒數 ${state.daysLeft} 日`;
+  let p='階段一：中五暑假';if(state.daysLeft<=240&&state.daysLeft>150)p='階段二：中六上學期';else if(state.daysLeft<=150&&state.daysLeft>60)p='階段三：Mock 試煉獄';else if(state.daysLeft<=60&&state.daysLeft>0)p='階段四：最後衝刺';else if(state.daysLeft===0)p='階段五：放榜後部署';
+  document.getElementById('hud-phase').innerText=p;
+  document.getElementById('hud-goal').innerText=state.goal?`A1:${state.goal.label}(${state.goal.reqScore}分)${state.eappApplied?'+EAPP':''}`:'尚未填報 JUPAS';
+  document.getElementById('val-score').innerText=state.score.toFixed(1);document.getElementById('bar-score').style.width=`${(state.score/35)*100}%`;
+  document.getElementById('val-will').innerText=`${state.willpower}%`;document.getElementById('bar-will').style.width=`${state.willpower}%`;
+  document.getElementById('val-stam').innerText=state.stamina;document.getElementById('bar-stam').style.width=`${state.stamina}%`;document.getElementById('bar-stam').style.background=state.stamina<30?'#ef4444':'#facc15';
+  document.getElementById('val-hp').innerText=state.health;document.getElementById('bar-hp').style.width=`${state.health}%`;document.getElementById('bar-hp').style.background=state.health<35?'#ef4444':'#4ade80';
+  document.getElementById('val-money').innerText=`$${state.money}`;document.getElementById('bar-money').style.width=`${Math.min(100,(state.money/3000)*100)}%`;
+}
+
+function switchView(id){document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');state.currentView=id}
+
+function startSetup(){
+  sfxConfirm();state.tags.clear();state.tagLabels={};state.usedEvents.clear();state.milestonesDone.clear();
+  state.daysLeft=300;state.pastPaperCount=0;state.tutorCount=0;state.jupasSubmitted=false;state.jupasChoices=[];
+  state.eappApplied=false;state.eappProgram=null;state.goal=null;state.jupasA1Forced=false;state.playerPos={x:5,y:4};
+  const econ=weightedRandomPick(FAMILY_POOLS.econ),style=weightedRandomPick(FAMILY_POOLS.style),env=weightedRandomPick(FAMILY_POOLS.env),dyn=weightedRandomPick(FAMILY_POOLS.dyn),load=weightedRandomPick(SUBJECT_LOADS);
+  state.subjectLoad=load;
+  const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart,env.descPart,dyn.descPart].filter(Boolean).join(' ');
+  state.family={econ,style,env,dyn,archetype:{badge:style.badge,title,narrative}};
+  state.score=Number(Math.max(10,Math.min(18,13.5+(econ.scoreMod||0)+(load.scoreMod||0))).toFixed(1));
+  state.willpower=Math.max(40,Math.min(85,65+(style.willMod||0)+(dyn.willMod||0)));
+  state.stamina=Math.max(45,Math.min(85,65+(econ.stamMod||0)+(style.stamMod||0)+(env.stamMod||0)+(dyn.stamMod||0)+(load.stamMod||0)));
+  state.health=Math.max(55,Math.min(90,75+(econ.hpMod||0)+(env.hpMod||0)+(dyn.hpMod||0)));
+  state.money=econ.initMoney;state.happiness=Math.max(45,Math.min(80,62+econ.happyMod+style.happyMod+env.happyMod+dyn.happyMod));
+  [econ.tag,style.tag,env.tag,dyn.tag].forEach(t=>state.tags.add(t));state.tagLabels['FAMILY_ARCHETYPE']=title.replace(/【|】/g,'');state.tags.add('FAMILY_ARCHETYPE');addTag(load.id,`📚${load.name.split('（')[0]}`);
+  document.getElementById('family-archetype-display').innerHTML=`<div><span class="archetype-badge">${style.badge}</span><span class="archetype-prob">入息階層機率：${econ.probLabel}</span></div><div class="archetype-title">${title}</div><div style="font-size:12px;color:#334155;line-height:1.45;margin-bottom:6px">${narrative}</div><div style="background:#e0f2fe;border:1px solid #0284c7;border-radius:4px;padding:5px 7px;font-size:11px;color:#0369a1;font-weight:700">📚 中五選修配置：${load.name} — ${load.desc}</div>`;
+  switchView('setup-view');
+}
+
+function confirmStartSummer(){sfxConfirm();document.getElementById('hud-bar').style.display='flex';document.getElementById('tags-ribbon').style.display='flex';renderTags();updateHUD();enterMap('中五暑假正式開始！距離 DSE 仲有 300 日。')}
+
+function checkAndRunMilestones(msg){
+  if(state.daysLeft<=0){startPokemonExam('DSE');return}
+  if(state.daysLeft<=240&&!state.milestonesDone.has('MS_ELECTIVE')){
+    state.milestonesDone.add('MS_ELECTIVE');const id=state.subjectLoad?state.subjectLoad.id:'LOAD_2X';
+    if(id==='LOAD_3X')showEvent({title:'📌 主線任務【中六開學：3X 選修科去留抉擇】',desc:()=>'升上中六！你原本修讀【3X（三科選修）】，學校容許開學首週申請 Drop 走一科選修以集中溫習核心科目：',choices:[{text:'🔥 保留 3X 全力衝刺：搏最高 Best 5 容錯率（+2.0分，-12精神）',effect:()=>{modifyStats({score:2.0,stam:-12});enterMap('你決定硬食三科選修全力衝刺！')}},{text:'⚖️ 策略性 Drop 1 科轉為 2X：騰出時間專攻核心（+0.9分，+14精神，+5快樂）',effect:()=>{removeTag('LOAD_3X');addTag('LOAD_2X','📚已轉2X');modifyStats({score:.9,stam:14,happy:5});enterMap('成功 Drop 走一科選修後，溫書節奏輕鬆唔少！')}}]});
+    else if(id==='LOAD_2X_APL')showEvent({title:'📌 主線任務【中六開學：2X + ApL 應用學習抉擇】',desc:()=>'升上中六！你除兩科選修外仲修讀緊【ApL 應用學習課程】，逢星期六要跨區上課同交專題習作：',choices:[{text:'🛠️ 繼續兼顧 2X + ApL：作選修計分兼加強面試履歷（+1.5分，+6意志，-10精神）',effect:()=>{addTag('ACT_PORTFOLIO','📂ApL實務履歷');modifyStats({score:1.5,will:6,stam:-10,happy:5});enterMap('你堅持完成 ApL 應用學習課程，為升學多添一張王牌！')}},{text:'✂️ 退修 ApL 專注 2X 筆試操卷（+0.8分，+12精神）',effect:()=>{removeTag('LOAD_2X_APL');addTag('LOAD_2X','📚已轉2X');modifyStats({score:.8,stam:12});enterMap('退修 ApL 後，星期六可以留喺自修室專心操卷。')}}]});
+    else showEvent({title:'📌 主線任務【中六開學：2X 校本評核 (SBA) 部署】',desc:()=>'升上中六！你原本修讀【2X（兩科選修）】，已達最低選修要求無得再 Drop 科。開學即迎來中英文及選修科 SBA 死線！',choices:[{text:'📝 認真打磨 SBA 報告與作品集（+1.5分，+5意志，-10精神）',effect:()=>{addTag('ACT_PORTFOLIO','📂高分SBA');modifyStats({score:1.5,will:5,stam:-10,happy:4});enterMap('你用心完成 SBA 評核，為公開試打好穩固基礎！')}},{text:'⚡ 快速完成 SBA，全力操練筆試 Past Paper（+1.8分，-12精神）',effect:()=>{modifyStats({score:1.8,stam:-12});enterMap('你高效率完成 SBA 後立即投入歷屆試題操練！')}}]});
+    return;
+  }
+  if(state.daysLeft<=210&&!state.jupasSubmitted){openJupasForm();return}
+  if(state.daysLeft<=120&&!state.milestonesDone.has('MS_MOCK')){state.milestonesDone.add('MS_MOCK');startPokemonExam('MOCK');return}
+  if(state.daysLeft<=60&&!state.milestonesDone.has('MS_STUDYLEAVE')){
+    state.milestonesDone.add('MS_STUDYLEAVE');
+    showEvent({title:'📌 主線任務【Study Leave 最後 60 日衝刺定調】',desc:()=>'中六 Last Day 結束，正式進入 Study Leave！距離 DSE 公開試只剩最後 60 日：',choices:[{text:'⚔️ 每日朝九晚十留守自修室最後衝刺（+2.8分，-18精神，-8健康）',effect:()=>{modifyStats({score:2.8,stam:-18,hp:-8,happy:-2});enterMap('你進入全速衝刺狀態，誓要喺最後 60 日追上目標分數！')}},{text:'🧘 保持規律作息＋操卷並重，確保考場最佳狀態（+1.8分，+10健康，+5快樂）',effect:()=>{modifyStats({score:1.8,hp:10,happy:5});enterMap('你穩住自己嘅身心節奏，唔讓自己喺開考前夕病倒。')}}]});
+    return;
+  }
+  const evt=rollWeightedEvent();if(evt)showEvent(evt);else enterMap(msg);
+}
+
+function afterEventReturn(msg){if(state.daysLeft<=0)startPokemonExam('DSE');else enterMap(msg)}
+
+function openJupasForm(){
+  sfxAlert();const c=document.getElementById('jupas-5-container');c.innerHTML='';
+  const opts=JUPAS_PROGRAMS.map(p=>`<option value="${p.id}">[${p.uni}] ${p.name} (約需 ${p.reqScore} 分)</option>`).join('');
+  [{id:'A',t:'🔥 Band A（首三志願：A1, A2, A3）',cl:'jupas-band-a'},{id:'B',t:'⚖️ Band B（第四志願：B）',cl:'jupas-band-b'},{id:'C',t:'🛡️ Band C（第五志願：C 保底防線）',cl:'jupas-band-c'}].forEach(b=>{
+    const s=document.createElement('div');s.className=`jupas-band-section ${b.cl}`;s.innerHTML=`<div style="font-size:11px;font-weight:900;margin-bottom:4px">${b.t}</div>`;
+    JUPAS_SLOTS.filter(x=>x.band===b.id).forEach(sl=>{const r=document.createElement('div');r.className='jupas-row';r.innerHTML=`<label><span>${sl.label}</span><span id="req-badge-${sl.code}">門檻: --</span></label><select id="jupas-sel-${sl.code}" class="jupas-select" onchange="updateJupasPreview()">${opts}</select>`;s.appendChild(r)});
+    c.appendChild(s);
+  });
+  JUPAS_SLOTS.forEach(s=>{const e=document.getElementById(`jupas-sel-${s.code}`);if(e)e.selectedIndex=s.defaultIdx});updateJupasPreview();switchView('jupas-view');
+}
+
+function updateJupasPreview(){JUPAS_SLOTS.forEach(s=>{const e=document.getElementById(`jupas-sel-${s.code}`),b=document.getElementById(`req-badge-${s.code}`);if(e&&b){const p=JUPAS_PROGRAMS.find(x=>x.id===e.value);if(p)b.innerText=`門檻: ${p.reqScore}分`}})}
+
+function submitJupasForm(){
+  sfxConfirm();
+  state.jupasChoices=JUPAS_SLOTS.map(s=>{const e=document.getElementById(`jupas-sel-${s.code}`);return{slot:s.code,program:(e&&JUPAS_PROGRAMS.find(p=>p.id===e.value))||JUPAS_PROGRAMS[15]}});
+  state.jupasSubmitted=true;state.goal=state.jupasChoices[0].program||JUPAS_PROGRAMS[15];addTag(`GOAL_${state.goal.category}`,`A1:${state.goal.label}`);updateHUD();
+  const es=document.getElementById('eapp-select');es.innerHTML=EAPP_PROGRAMS.map(p=>`<option value="${p.id}">[${p.inst}] ${p.name} (有條件取錄門檻: ${p.reqScore} 分)</option>`).join('');es.selectedIndex=2;
+  updateEappPreview();document.getElementById('btn-submit-eapp').disabled=state.money<180;switchView('eapp-view');
+}
+
+function updateEappPreview(){const e=document.getElementById('eapp-select'),b=document.getElementById('eapp-req-badge');if(e&&b){const p=EAPP_PROGRAMS.find(x=>x.id===e.value);if(p)b.innerText=`門檻: ${p.reqScore}分`}}
+
+function submitEappChoice(apply){
+  sfxConfirm();
+  if(apply&&state.money>=180){
+    const p=EAPP_PROGRAMS.find(x=>x.id===document.getElementById('eapp-select').value)||EAPP_PROGRAMS[2];
+    state.eappApplied=true;state.eappProgram=p;addTag('ACT_EAPP',`📑E-APP:${p.label}`);modifyStats({money:-180,stam:-8,happy:3});updateHUD();
+    afterEventReturn(`你已報讀 E-APP【${p.inst} ${p.name}】並獲發有條件取錄通知書！`);
+  }else{state.eappApplied=false;state.eappProgram=null;addTag('ACT_ALL_IN_JUPAS','⚔️破釜沉舟JUPAS');modifyStats({will:5});afterEventReturn('你決定唔報 E-APP，集中全部精力衝刺 JUPAS！')}
+}
+
+function startPokemonExam(mode){
+  sfxAlert();
+  const isDse=mode==='DSE';
+  const startHp=Math.max(25,state.stamina);
+  state.battleContext={type:'EXAM',mode,comp:0,playerMaxHp:100,playerHp:startHp,breathCount:0};
+  renderBattleSprites(true);
+  document.getElementById('enemy-name').innerText=isDse?'DSE 公開試試卷':'校內 Mock 試卷';
+  document.getElementById('enemy-lv').innerText='完成度 0%';
+  document.getElementById('battle-log').innerText=`【${isDse?'DSE 正式開考':'校內 Mock 開考'}】試卷完成度由 0% 開始累積！請根據平時準備與狀態出招（深呼吸首2次免費，第3次起扣12%完成度）。`;
+  updateExamBattleUI();
+  renderExamMoves();
+  switchView('battle-view');
+}
+
+function updateExamBattleUI(){
+  const ctx=state.battleContext;
+  document.getElementById('enemy-hp-bar').style.width=`${ctx.comp}%`;
+  document.getElementById('enemy-hp-bar').style.background='#3b82f6';
+  document.getElementById('enemy-hp-text').innerText=`試卷完成度：${ctx.comp}% / 100%`;
+  document.getElementById('enemy-lv').innerText=`完成度 ${ctx.comp}%`;
+  document.getElementById('player-hp-bar').style.width=`${ctx.playerHp}%`;
+  document.getElementById('player-hp-text').innerText=`精神耐力：${ctx.playerHp} / 100`;
+  document.getElementById('player-battle-stat').innerText=`健康 ${state.health}`;
+}
+
+function renderExamMoves(){
+  const ctx=state.battleContext,grid=document.getElementById('battle-moves');grid.innerHTML='';
+  const hasDrill=state.pastPaperCount>=2,hasSkill=state.tutorCount>=1||state.tags.has('ACT_PORTFOLIO');
+  const breathWarn=ctx.breathCount>=2?'⚠️超時-12%完成度':`剩${2-ctx.breathCount}次無懲罰`;
+  [
+    {name:'📖 操卷底蘊連擊',desc:hasDrill?`已操${state.pastPaperCount}次｜穩定推進`:'⚠️無操卷｜推進極慢',fn:()=>execExamMove('DRILL')},
+    {name:'💎 補習神技/作品集',desc:hasSkill?'拆題框架｜高推進':'🤞臨急抱佛腳(50%失手)',fn:()=>execExamMove('SKILL')},
+    {name:'🔥 意志背水一戰',desc:(state.health<45||state.stamina<35)?'⚠️狀態差易睇錯題':'高推進｜耗精神',fn:()=>execExamMove('WILL')},
+    {name:`🌬️ 深呼吸定神 (${ctx.breathCount})`,desc:`回精神｜${breathWarn}`,fn:()=>execExamMove('BREATH')}
+  ].forEach(m=>{
+    const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='5px 6px';
+    b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11px">${m.name}</div><div style="font-size:9.5px;color:#64748b">${m.desc}</div></div>`;
+    b.onclick=m.fn;grid.appendChild(b);
+  });
+}
+
+function execExamMove(move){
+  const ctx=state.battleContext;if(!ctx||ctx.type!=='EXAM')return;
+  const lowCond=state.health<45||state.stamina<35;
+  const accPenalty=lowCond?0.22:0;
+  let gain=0,stamCost=0,msg='';
+
+  if(move==='DRILL'){
+    stamCost=18;
+    if(state.pastPaperCount===0){gain=12;msg='⚠️ 平日無操過 Past Paper，對題型生疏，完成度只推進 +12%！'}
+    else{gain=Math.min(42,24+state.pastPaperCount*4);msg=`📖 憑藉操卷底蘊順利拆題，試卷完成度 +${gain}%！`}
+  }else if(move==='SKILL'){
+    stamCost=22;
+    const hasSkill=state.tutorCount>=1||state.tags.has('ACT_PORTFOLIO');
+    if(hasSkill){gain=38;msg='💎 補習神技與實戰履歷大派用場，攻克長題目，完成度 +38%！'}
+    else if(Math.random()>.5){gain=30;msg='🤞 臨急抱佛腳竟然撞中題路，完成度 +30%！'}
+    else{gain=8;msg='❌ 缺乏系統拆題技巧，臨急抱佛腳卡關，完成度只 +8%！'}
+  }else if(move==='WILL'){
+    stamCost=26;
+    const hitChance=Math.min(.95,Math.max(.45,(state.willpower/100)+.15-accPenalty));
+    if(Math.random()<hitChance){gain=44;msg='🔥 咬緊牙關爆發小宇宙，極速完成高分題，完成度 +44%！'}
+    else{gain=6;msg='😵 身心疲憊令你睇錯題目要求，白白浪費時間（完成度 +6%）！'}
+  }else if(move==='BREATH'){
+    ctx.breathCount++;
+    ctx.playerHp=Math.min(100,ctx.playerHp+28);
+    if(ctx.breathCount>2){
+      ctx.comp=Math.max(0,ctx.comp-12);
+      msg=`⚠️ 第 ${ctx.breathCount} 次停筆深呼吸！停頓太耐浪費作答時間，完成度倒退 -12%！`;
+    }else{
+      msg=`🌬️ 深呼吸定神（第 ${ctx.breathCount}/2 次無懲罰），精神耐力回復 +28！`;
+    }
+    sfxConfirm();updateExamBattleUI();renderExamMoves();
+    document.getElementById('battle-log').innerText=msg;
+    return;
+  }
+
+  sfxHit();
+  ctx.comp=Math.min(100,ctx.comp+gain);
+  ctx.playerHp=Math.max(0,ctx.playerHp-stamCost);
+  updateExamBattleUI();renderExamMoves();
+
+  if(ctx.comp>=100){
+    document.getElementById('battle-log').innerText=`${msg}\n🎉 試卷完成度達到 100%，全卷順利作答完畢！`;
+    setTimeout(()=>finishExamResult(),1100);
+  }else if(ctx.playerHp<=0){
+    document.getElementById('battle-log').innerText=`${msg}\n⏰ 精神耐力耗盡，收卷鐘聲響起被迫停筆（最終完成度：${ctx.comp}%）！`;
+    setTimeout(()=>finishExamResult(),1200);
+  }else{
+    document.getElementById('battle-log').innerText=`${msg}（消耗 ${stamCost} 精神耐力）`;
+  }
+}
+
+function finishExamResult(){
+  const ctx=state.battleContext,isDse=ctx.mode==='DSE',compPct=ctx.comp;
+  const compFactor=0.45+0.55*(compPct/100);
+
+  let condFactor=1.0,condNote='身心狀態平穩，正常發揮平日實力。';
+  if(state.stamina>=75&&state.health>=75){condFactor=1.08;condNote='🌟 考場上精神飽滿、健康極佳，超水準發揮！'}
+  else if(state.stamina<25||state.health<25){condFactor=.75;condNote='🤒 長期爆煲令你喺考場上頭暈眼花，表現大幅失準！'}
+  else if(state.stamina<45||state.health<45){condFactor=.88;condNote='😵 精神或健康欠佳影響專注度，出現失誤扣分。'}
+
+  let luckMod=0,luckNote='';
+  if(isDse){
+    const r=Math.floor(Math.random()*101);
+    if(r>=90){luckMod=3.0;luckNote='🍀【考場運氣極佳】作文正中溫習方向，MC 手感爆棚！'}
+    else if(r>=65){luckMod=1.5;luckNote='✨【考場頗為順手】試卷題型合乎預期，臨場超額完成！'}
+    else if(r>=30){luckMod=0;luckNote='😐【考場運氣平平】試卷難度正常，考出應有水平。'}
+    else if(r>=12){luckMod=-1.5;luckNote='🌧️【考場運氣欠佳】遇到較多冷門偏題，發揮受阻。'}
+    else{luckMod=-3.0;luckNote='💀【撞正死亡之卷】今年試卷極度刁鑽，全港考生哀嚎！'}
+  }
+
+  const finalScore=Math.min(35,Math.max(5,Number((state.score*condFactor*compFactor+luckMod).toFixed(1))));
+  state.score=finalScore;updateHUD();
+  const compText=compPct>=100?'100%（全卷順利完成，無漏題！）':`${compPct}%（鐘聲響起未做完，按比例扣減分數）`;
+
+  if(!isDse){
+    modifyStats({stam:-10,happy:finalScore>=19?4:-2});
+    const req=state.goal?state.goal.reqScore:22,gap=(req-finalScore).toFixed(1);
+    const comment=gap<=0?`🎉 恭喜！Mock 試成績已達 Band A1【${state.goal?state.goal.label:'目標'}】門檻（${req} 分）！`:`⚠️ 距離 Band A1 門檻（${req} 分）尚差 ${gap} 分，最後 120 日要兼顧操卷同健康！`;
+    document.getElementById('event-title').innerText='📊 主線任務【全級校內 Mock 試成績單】';
+    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-total-box">Mock 試實得成績：Best 5 【${finalScore.toFixed(1)} 分】</div></div>\n${comment}`;
+    const box=document.getElementById('event-choices');box.innerHTML='';
+    addActionBtn(box,'▶ 收好 Mock 成績單，繼續備戰最後 120 日！',()=>enterMap(`Mock 試取得 ${finalScore.toFixed(1)} 分！距離 DSE 仲有 ${state.daysLeft} 日。`));
+    switchView('event-view');
+  }else{
+    document.getElementById('event-title').innerText='🔔 DSE 公開試結束：放榜成績通知書';
+    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-row"><span>🎲 考場運氣際遇：</span><b>${luckNote}</b></div><div class="exam-total-box">DSE 最終放榜成績：Best 5 【${finalScore.toFixed(1)} 分】</div></div>`;
+    const box=document.getElementById('event-choices');box.innerHTML='';
+    addActionBtn(box,'🎓 拎住 DSE 成績單，進入【階段五：放榜後部署】！',()=>startStage5Deployment(finalScore));
+    switchView('event-view');
+  }
+}
+
+function enterMap(msg){switchView('map-view');if(msg)document.getElementById('map-dialog').innerText=msg;initAllPixelSprites();renderQuickActions()}
+function clickBuildingSpot(id){const b=BUILDINGS.find(i=>i.id===id);if(!b)return;state.playerPos={x:b.x,y:b.y===2?3:6};state.stepCount++;renderMapPlayerSprite();interactBuilding(b)}
+function renderQuickActions(){const c=document.getElementById('map-quick-actions');if(!c)return;c.innerHTML='';BUILDINGS.forEach(b=>{const btn=document.createElement('button');btn.className='pkmn-btn';btn.style.padding='6px 7px';btn.innerHTML=`<span class="pkmn-arrow">▶</span><span>前往 ${b.name}</span>`;btn.onclick=()=>clickBuildingSpot(b.id);c.appendChild(btn)})}
+function movePlayer(dx,dy){if(state.currentView!=='map-view')return;sfxSelect();state.playerPos.x=Math.max(0,Math.min(10,state.playerPos.x+dx));state.playerPos.y=Math.max(0,Math.min(9,state.playerPos.y+dy));state.stepCount++;renderMapPlayerSprite();renderQuickActions();const near=BUILDINGS.find(b=>Math.abs(b.x-state.playerPos.x)<=1&&Math.abs(b.y-state.playerPos.y)<=1);document.getElementById('map-dialog').innerText=near?`【${near.name}】${near.desc}（按 A 掣進入）`:'點擊建築或按下方地點按鈕規劃備戰！'}
+function handleBtnA(){if(state.currentView==='title-view')startSetup();else if(state.currentView==='setup-view')confirmStartSummer();else if(state.currentView==='map-view'){const near=BUILDINGS.find(b=>Math.abs(b.x-state.playerPos.x)<=1&&Math.abs(b.y-state.playerPos.y)<=1);if(near)interactBuilding(near)}}
+function handleBtnB(){if(state.currentView==='map-view'){sfxSelect();renderQuickActions();document.getElementById('map-dialog').innerText=state.goal?`目前 A1 志願：${state.goal.uni} ${state.goal.name} (門檻 ${state.goal.reqScore} 分)`:'尚未到達中六 JUPAS 填報期'}}
+
+function interactBuilding(b){
+  sfxConfirm();const d=document.getElementById('map-dialog'),a=document.getElementById('map-quick-actions');a.innerHTML='';
+  if(b.id==='HOME'){
+    d.innerText=`回到【屋企】(${state.family.archetype.title})。(消耗 15 日)`;
+    addActionBtn(a,'🛌 準時瞓覺休息 (+25精神, +12健康, +4快樂)',()=>executeTurn({stam:25,hp:12,happy:4,days:15},'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
+    const hs=state.tags.has('ENV_CROWDED')?1.1:1.8;
+    addActionBtn(a,`📖 在家溫書 (+${hs}分, -18精神${state.tags.has('ENV_CROWDED')?'｜⚠️太嘈':''})`,()=>executeTurn({score:hs,stam:-18,happy:state.tags.has('ENV_CROWDED')?-2:0,days:15},'你喺書檯溫習，完成咗一輪複習進度。'));
+  }else if(b.id==='LIBRARY'){
+    d.innerText=`來到【公共圖書館自修室】(已操卷 ${state.pastPaperCount} 次)。(消耗 15 日)`;
+    addActionBtn(a,'📝 專注操 Past Paper (+2.3分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.3,stam:-20,hp:-3,days:15},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
+    addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神, +5快樂)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:5,days:15},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
+  }else if(b.id==='TUTOR'){
+    d.innerText='來到【補習社】。(消耗 15 日)';
+    addActionBtn(a,'💎 報讀精讀班 (-$450, +2.9分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.9,stam:-15,days:15},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
+    addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15},'你拎咗份免費試題冊返去自己研究。'));
+  }else if(b.id==='SHOP'){
+    d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
+    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$60, +2.0分, +10精神, -12健康)',()=>executeTurn({money:-60,score:2.0,stam:10,hp:-12,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
+    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +10精神, +4快樂)',()=>executeTurn({money:-120,hp:16,stam:10,happy:4,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
+    addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
+  }
+  addActionBtn(a,'🔙 返回地圖',()=>enterMap('返到街頭，繼續規劃你嘅 300 日！'));
+}
+
+function addActionBtn(p,t,fn,dis=false){const b=document.createElement('button');b.className='pkmn-btn';b.style.fontSize='11px';b.style.padding='5px 6px';b.disabled=dis;b.innerHTML=`<span class="pkmn-arrow">▶</span><span>${t}</span>`;b.onclick=fn;p.appendChild(b)}
+
+function executeTurn(delta,txt){
+  sfxConfirm();modifyStats(delta);
+  if(state.health<=20&&state.daysLeft>0){sfxAlert();modifyStats({days:15,money:-300,hp:25,stam:-10,happy:-5});checkAndRunMilestones('🚨【突發病倒入院】長期熬夜爆煲令你發高燒！強制休息15日兼使咗$300醫藥費。');return}
+  checkAndRunMilestones(txt);
+}
+
+function rollWeightedEvent(){const c=EVENT_DECK.filter(e=>e.condition());if(!c.length)return null;let t=0;const l=c.map(e=>{const w=e.weight();t+=w;return{e,w}});if(Math.random()>.7&&t<90)return null;let r=Math.random()*t;for(const i of l){if(r<i.w){state.usedEvents.add(i.e.id);return i.e}r-=i.w}return null}
+
+function showEvent(evt){
+  sfxAlert();document.getElementById('event-title').innerText=evt.title;document.getElementById('event-desc').innerText=typeof evt.desc==='function'?evt.desc():evt.desc;
+  const b=document.getElementById('event-choices');b.innerHTML='';
+  evt.choices.forEach(c=>{const lk=(c.reqTag&&!state.tags.has(c.reqTag))||(c.reqMoney&&state.money<c.reqMoney),btn=document.createElement('button');btn.className='pkmn-btn';btn.disabled=lk;btn.innerHTML=`<span class="pkmn-arrow">▶</span><div>${typeof c.text==='function'?c.text():c.text}${lk?' <span style="color:#dc2626;font-size:10px">(條件未足)</span>':''}</div>`;btn.onclick=()=>c.effect();b.appendChild(btn)});
+  switchView('event-view');
+}
+
+function startStage5Deployment(finalScore){
+  if(!state.goal)state.goal=JUPAS_PROGRAMS[15];
+  if(state.jupasA1Forced){finalizeEnding(finalScore>=24?'HIGH_SCORE_PUPPET':'ONE_POINT_REGRET',null);return}
+  const matched=state.jupasChoices.find(c=>c.program&&finalScore>=c.program.reqScore);
+  const reqA1=state.goal.reqScore,isA1Enough=finalScore>=reqA1,isA1Near=finalScore>=reqA1-1.5&&finalScore<reqA1;
+
+  if(isA1Enough&&!state.tags.has('STYLE_NEGLECT')&&state.goal.category!=='PRESTIGE'&&(state.tags.has('STYLE_HELICOPTER')||state.tags.has('STYLE_LEGACY')||state.willpower<65)){
+    state.battleContext={type:'PARENT',enemyMaxHp:100,enemyHp:100,playerMaxHp:100,playerHp:Math.max(20,state.willpower)};
+    renderBattleSprites(false);
+    document.getElementById('enemy-name').innerText='父母游說攻勢';document.getElementById('enemy-lv').innerText='改選截止前 1 小時';
+    document.getElementById('enemy-hp-bar').style.background='#22c55e';
+    document.getElementById('battle-log').innerText=`【放榜日】你考獲 ${finalScore} 分（夠入 Band A1【${state.goal.uni} ${state.goal.name}】！），但屋企人湧過嚟：「考咁高分唔好浪費，改揀穩定專科啦！」（綜合說服成功率：${calcParentPersuadeChance()}%）`;
+    updateParentBattleBars();
+    const g=document.getElementById('battle-moves');g.innerHTML='';
+    [
+      {name:'📊 理性數據分析',desc:'以高分實力說服',fn:()=>parentAttack(Math.round(32+Math.max(0,(state.score-reqA1)*8)),'你拎出成績單冷靜分析前景！')},
+      {name:'💰 經濟獨立宣言',desc:state.tags.has('ACT_SELF_FUNDED')?'威力暴增！':'底氣不足',fn:()=>parentAttack(state.tags.has('ACT_SELF_FUNDED')?65:22,state.tags.has('ACT_SELF_FUNDED')?'「我有自己賺返嚟嘅積蓄交學費！」父母頓時無言！':'銀包底氣不足，氣勢弱咗一截。')},
+      {name:'❤️ 誠懇溝通承諾',desc:'緩和家庭冷戰',fn:()=>{modifyStats({happy:8});parentAttack(28,'你承諾為自己選擇負全責，父母態度軟化。')}},
+      {name:'🏳️ 妥協改報專科',desc:'放棄本命科',fn:()=>{modifyStats({will:-50,happy:-18});finalizeEnding('HIGH_SCORE_PUPPET',null)}}
+    ].forEach(m=>{const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='6px';b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11.5px">${m.name}</div><div style="font-size:10px;color:#64748b">${m.desc}</div></div>`;b.onclick=m.fn;g.appendChild(b)});
+    switchView('battle-view');return;
+  }
+
+  const eapp=state.eappProgram,eappMet=state.eappApplied&&eapp&&finalScore>=eapp.reqScore;
+  const neglectNote=state.tags.has('STYLE_NEGLECT')?'\n（屋企依然一片寂靜，父母完全無過問放榜成績，一切由你自己拍板。）':'';
+  const eappNote=state.eappApplied&&eapp?(eappMet?`\n📑【E-APP】預先報讀嘅【${eapp.inst} ${eapp.name}】已達標（需 ${eapp.reqScore} 分）正式取錄！`:`\n📑【E-APP】未達【${eapp.inst} ${eapp.name}】有條件取錄門檻（需 ${eapp.reqScore} 分）。`):'';
+  const ch=[];
+  if(isA1Enough){
+    ch.push({text:`🔥 鎖定 Band A1【${state.goal.uni} ${state.goal.name}】，無悔迎接大學生活！`,effect:()=>finalizeEnding('KEEP_DREAM',state.goal)});
+    if(state.tags.has('ECON_POOR'))ch.push({text:'😔 為減輕基層家庭負擔，主動改報有津貼/易搵工專科',effect:()=>finalizeEnding('REALITY_COMPROMISE',null)});
+  }else{
+    if(isA1Near&&(state.tags.has('ACT_PORTFOLIO')||state.tags.has('STATE_MENTOR')))ch.push({text:`🌟 憑作品集/老師推薦信，死守 Band A1【${state.goal.label}】博面試奇蹟翻盤！`,effect:()=>finalizeEnding('MIRACLE_WIN',state.goal)});
+    if(matched)ch.push({text:`⚖️ 接受 JUPAS 派彩：入讀【${matched.slot}：${matched.program.uni} ${matched.program.name}】`,effect:()=>finalizeEnding(matched.slot.startsWith('A')||matched.slot==='B'?'SMART_PIVOT':'BAND_C_SAFE',matched.program)});
+    if(eappMet)ch.push({text:`📑 確認 E-APP Offer：入讀【${eapp.inst} ${eapp.name}】！`,effect:()=>finalizeEnding(eapp.type==='SELF_DEGREE'?'EAPP_DEGREE_WIN':'EAPP_HD_WIN',eapp)});
+    if(isA1Near)ch.push({text:'🎲 唔肯改 Choice 死守 A1 博收生跌分（高風險！）',effect:()=>finalizeEnding(Math.random()>.65?'MIRACLE_WIN':'ONE_POINT_REGRET',state.goal)});
+    if(!eappMet)ch.push({text:'🏃 放榜日 Walk-in 報讀 Asso / HD 準備駁上 U',effect:()=>finalizeEnding('ASSO_FIGHTER',null)});
+    ch.push({text:'🔄 決定下年 Retake 再跑一次 300 日！',effect:()=>finalizeEnding('RETAKE',null)});
+    if(state.tags.has('ACT_PARTTIME')&&state.tags.has('ACT_PORTFOLIO'))ch.push({text:'🚀 放棄傳統升學，拎住兼職積蓄同作品集直接投身社會學藝！',effect:()=>finalizeEnding('ALT_PATH',null)});
+  }
+  showEvent({title:`🎓 階段五：放榜日部署（實得：${finalScore} 分｜A1門檻：${reqA1} 分）`,desc:()=>`DSE 放榜結果揭曉，你最終取得 Best 5 【${finalScore} 分】。\n${isA1Enough?`恭喜達到 Band A1【${state.goal.uni} ${state.goal.name}】收生門檻！`:(matched?`Band A1 未達線，但分數達到【${matched.slot}：${matched.program.uni} ${matched.program.name}】！`:'5 個 JUPAS 志願全數未達線。')}${neglectNote}${eappNote}`,choices:ch});
+}
+
+function parentAttack(dmg,msg){
+  sfxHit();const c=state.battleContext;c.enemyHp=Math.max(0,c.enemyHp-dmg);updateParentBattleBars();
+  if(c.enemyHp<=0){document.getElementById('battle-log').innerText=`${msg}\n你成功說服屋企人，守住咗自己嘅 JUPAS 選擇！`;setTimeout(()=>finalizeEnding('KEEP_DREAM',state.goal),1300);return}
+  setTimeout(()=>{let e=26+(state.tags.has('ACT_TUTOR_DEBT')?12:0)+(state.health<40?10:0);c.playerHp=Math.max(0,c.playerHp-e);state.willpower=c.playerHp;updateHUD();updateParentBattleBars();document.getElementById('game-screen').classList.add('shake-anim');setTimeout(()=>document.getElementById('game-screen').classList.remove('shake-anim'),350);document.getElementById('battle-log').innerText=`${msg}\n父母發動勸說攻勢，動搖你 ${e} 點意志！`;if(c.playerHp<=0){document.getElementById('battle-log').innerText='❌【反對無效】意志力被擊潰，被迫將 Band A1 改為穩定專科……';modifyStats({happy:-16});setTimeout(()=>finalizeEnding('HIGH_SCORE_PUPPET',null),1300)}},400);
+}
+
+function updateParentBattleBars(){const c=state.battleContext;document.getElementById('enemy-hp-bar').style.width=`${c.enemyHp}%`;document.getElementById('enemy-hp-text').innerText=`${c.enemyHp} / 100`;document.getElementById('player-hp-bar').style.width=`${c.playerHp}%`;document.getElementById('player-hp-text').innerText=`${c.playerHp} / 100`;document.getElementById('player-battle-stat').innerText=`意志 ${c.playerHp}%`}
+
+function finalizeEnding(code,prog){
+  sfxConfirm();
+  const extra=(state.tags.has('STATE_COLDWAR')?'\n⚠️【現實代價】雖然守住選擇，但與家人關係仍處於冷戰修復期。':'')+(state.tags.has('STYLE_NEGLECT')?'\n🌫️【孤身成長】整個 300 日屋企人始終不聞不問，呢張成績單完全係你孤軍作戰嘅見證。':'');
+  const pn=prog?`【${prog.uni||prog.inst} ${prog.name}】`:'';
+  const E={
+    KEEP_DREAM:{rank:'S RANK',tier:'HIGH',title:'【無悔追夢者】True Ending',hDelta:12,summary:`你最終考獲 ${state.score.toFixed(1)} 分，成功入讀 Band A1 首選${pn}！你用實力證明咗自己，無向任何外界壓力低頭。${extra}`},
+    MIRACLE_WIN:{rank:'S RANK',tier:'HIGH',title:'【逆轉奇蹟者】Miracle Ending',hDelta:14,summary:`雖然筆試分數差少少，但憑住作品集與堅持，你成功喺面試/派彩中奇蹟翻盤入讀${pn}！${extra}`},
+    SMART_PIVOT:{rank:'A RANK',tier:'HIGH',title:'【務實平衡家】Good Ending',hDelta:6,summary:`雖然與 Band A1 擦身而過，但憑住審慎排陣，你順利獲派${pn}，喺現實與理想之間搵到平衡點！${extra}`},
+    EAPP_DEGREE_WIN:{rank:'A- RANK',tier:'HIGH',title:'【未雨綢繆・自資學位生】',hDelta:5,summary:`多得你中六時透過 E-APP 預先報讀並取得 Conditional Offer，放榜日順利入讀${pn}！${extra}`},
+    EAPP_HD_WIN:{rank:'B+ RANK',tier:'MID',title:'【有備無患・副學位先鋒】',hDelta:3,summary:`幸好你早前已透過 E-APP 鎖定${pn}學額，放榜日無需四處奔波 Walk-in，穩步準備兩年後駁上心儀大學！${extra}`},
+    BAND_C_SAFE:{rank:'B+ RANK',tier:'MID',title:'【安全網著陸者】',hDelta:2,summary:`幸好你喺 Band C 預留咗穩陣防線，最終成功獲派${pn}，穩穩陣陣踏入大學門檻！${extra}`},
+    HIGH_SCORE_PUPPET:{rank:'B RANK',tier:'PUPPET',title:'【高分傀儡 / 妥協的優等生】',hDelta:-15,summary:`你考到 ${state.score.toFixed(1)} 分高分，卻喺屋企人層層施壓下被迫改讀咗穩定賺錢但毫無興趣嘅專科。你贏咗場考試，卻輸咗自己嘅選擇權。`},
+    REALITY_COMPROMISE:{rank:'B RANK',tier:'MID',title:'【向現實低頭的強者】',hDelta:-6,summary:'面對基層家庭嘅現實重擔，你主動選擇咗更快能養家嘅務實學科。呢個選擇無對錯，只係成長嘅重量。'},
+    ASSO_FIGHTER:{rank:'C+ RANK',tier:'LOW',title:'【不屈迂迴戰士】',hDelta:2,summary:`你拒絕向唔鍾意嘅水泡科妥協，果斷選擇副學士/高級文憑路線，準備用兩年時間再戰大學門檻！${extra}`},
+    ONE_POINT_REGRET:{rank:'C RANK',tier:'LOW',title:'【飲恨差一分的旅人】',hDelta:-12,summary:`放榜結果未如理想，你跌入咗原本無乜興趣嘅學科，喺迷茫中摸索大學新生活。${extra}`},
+    RETAKE:{rank:'D RANK',tier:'LOW',title:'【熱血 Retaker】',hDelta:-5,summary:'呢 300 日令你睇清弱點，你決定再給自己一次機會，下年重新再跑過！'},
+    ALT_PATH:{rank:'SP RANK',tier:'MID',title:'【條條大路通羅馬】隱藏結局',hDelta:10,summary:'你跳出傳統公開試分數框架，拎住兼職積蓄同作品集直接投身社會學藝，開闢出非一般賽道！'}
+  };
+  const r=E[code]||E.ONE_POINT_REGRET;
+
+  const baseHappy=Math.min(115,Math.max(15,state.happiness+(r.hDelta||0)));
+  const bodyMult=0.40+0.60*((state.health+state.stamina)/200);
+  const willMult=0.50+0.50*(state.willpower/100);
+  const h=Math.min(100,Math.max(5,Math.round(baseHappy*bodyMult*willMult)));
+  state.happiness=h;
+
+  const causes=[];
+  if(state.stamina<50||state.health<50)causes.push('長期透支嘅身體同緊繃神經令你仲未真正放鬆');
+  if(state.willpower<50)causes.push('將選擇權交咗俾人嘅遺憾仍留喺心底');
+  if(state.tags.has('STATE_COLDWAR')||state.tags.has('STYLE_NEGLECT'))causes.push('家庭關係嘅高壓或沉默少咗一份應有溫度');
+  const causeLine=causes.length?`🔍 狀態拆解：${causes.join('；')}。`:'🔍 狀態拆解：你喺操卷與休息之間守住咗自己嘅節奏，亦無向外界眼光低頭。';
+
+  let coreMsg='';
+  if((r.tier==='HIGH')&&h>=70)coreMsg='🏆【真正的圓滿】你唔單止去到想去嘅地方，仲完整帶住健康與初心抵達終點——追夢唔一定要用燃燒生命去換。';
+  else if((r.tier==='HIGH')&&h<50)coreMsg='🥀【傷痕累累的勝利者】恭喜攞到理想入場券，但 DSE 唔應該係一場「用健康與快樂換分數」嘅交易，入大學後請先好好療傷。';
+  else if(r.tier==='PUPPET')coreMsg='🎭【黃金籠裡的優等生】成績單滿足咗所有人期待，唯獨漏低咗你自己；將來有機會，記得為真正鍾意嘅事物留返一個角落。';
+  else if((r.tier==='LOW'||r.tier==='MID')&&h>=55)coreMsg='🌤️【無愧於心的追風者】今次分數或未直達首選大門，但你無喺壓力下崩潰；一次公開試定義唔到你嘅價值，保持韌性繼續前行！';
+  else coreMsg='🌱【走過風雨的考生】呢 300 日嘅壓力與掙扎已經過去，無論結果如何，撐到呢一步嘅你已經好叻，放榜後請先好好擁抱自己。';
+
+  const fixedLine='學友社 2026 年調查顯示，<b>DSE 考生平均壓力達 7.1/10 分</b>，<b>自我期望（7.5 分）</b>成最大壓力源；逾 <b>80% 考生身心疲累</b>、僅 <b>30.2% 睡眠充足</b>，且 <b>83.5% 甚少求助</b>——無論結果如何，請記得適時休息與傾訴。';
+  let matchLine='';
+  if(r.tier==='LOW'||r.tier==='MID')matchLine='2026 年 JUPAS 聯招處數據顯示，全港僅約 <b>34.3% 申請人獲派八大及都大等資助課程</b>（逾 <b>七成</b> 未能直入心儀 Band A），但浸大國際學院 2025 年<b>副學士升學率高達 91.5%</b>（全港每年亦有 <b>5,000 個資助銜接學額</b>），條條大路皆可通往理想。';
+  else if(state.tags.has('ECON_POOR')||code==='REALITY_COMPROMISE')matchLine='青年新世界調查顯示，逾 <b>32.6% 基層 DSE 考生</b>（低收入家庭更近 <b>60%</b>）直言<b>升學出路受家庭經濟條件限制</b>，能靠自己走到這一步已非常不容易。';
+  else if(state.tags.has('STYLE_HELICOPTER')||state.tags.has('STYLE_LEGACY')||r.tier==='PUPPET')matchLine='學友社調查指出，近 <b>45% 考生承受來自家長的壓力</b>（當中約 <b>30% 屬負面壓力</b>），在家人期望與自我選擇之間尋找出口是許多人的共同課題。';
+  else if(state.tags.has('STYLE_NEGLECT')&&!state.tags.has('STATE_MENTOR'))matchLine='學友社 2026 年調查顯示，高達 <b>83.5% 考生甚少尋求輔導機構協助</b>、<b>72.7% 甚少向老師傾訴</b>（經常找輔導機構及老師的僅佔 <b>1.8% 及 3.4%</b>）——遇到壓力時搵人傾訴其實並唔軟弱。';
+  else if(r.tier==='HIGH'&&h<55)matchLine='學友社 2026 年調查及衞生署 2026 年報告指出，<b>自我期望（7.5 分）</b>已成最大壓力源，同時<b>逾 70% 中學生每天睡眠不足 8 小時</b>、小童群益會調查亦指 <b>15 至 17 歲高中生快樂評分跌至 6.61 分</b>（全組最低），記得保重身體。';
+  else matchLine='學友社 2026 年調查顯示，逾 <b>80% 考生備試期間身心疲累</b>、僅 <b>30.2% 睡眠充足</b>，而你在這 300 日同時守住了學業目標與身心健康，非常難得！';
+
+  document.getElementById('end-rank').innerText=r.rank;
+  document.getElementById('end-title').innerText=r.title;
+  document.getElementById('end-summary').innerText=r.summary;
+  document.getElementById('end-happy-val').innerText=`${h}%`;
+  document.getElementById('end-happy-desc').innerText=`${coreMsg}\n${causeLine}`;
+  document.getElementById('end-reality-fixed').innerHTML=fixedLine;
+  document.getElementById('end-reality-match').innerHTML=matchLine;
+  switchView('ending-view');
+}
+
+function resetGame(){sfxSelect();document.getElementById('hud-bar').style.display='none';document.getElementById('tags-ribbon').style.display='none';switchView('title-view')}
+window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')movePlayer(0,-1);else if(e.key==='ArrowDown'||e.key==='s')movePlayer(0,1);else if(e.key==='ArrowLeft'||e.key==='a')movePlayer(-1,0);else if(e.key==='ArrowRight'||e.key==='d')movePlayer(1,0);else if(e.key==='Enter'||e.key===' ')handleBtnA()});
+</script>
 </body>
 </html>
