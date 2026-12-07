@@ -9,12 +9,13 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Press+Start+2P&display=swap');
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#111827;color:#1e293b;font-family:'Noto Sans TC',sans-serif;display:flex;justify-content:center;align-items:center;overflow-x:hidden}
-#handheld-console{width:calc(100% - 16px);max-width:460px;margin:8px auto;background:linear-gradient(145deg,#e2e8f0,#cbd5e1);border-radius:18px 18px 48px 18px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.7);border:4px solid #64748b;display:flex;flex-direction:column;gap:8px}
+html,body{margin:0;padding:0;width:100%;min-height:100%;background:#111827;color:#1e293b;font-family:'Noto Sans TC',sans-serif;overflow-x:hidden}
+body{display:block;padding:8px 0}
+#handheld-console{width:calc(100% - 16px);max-width:420px;margin:0 auto;background:linear-gradient(145deg,#e2e8f0,#cbd5e1);border-radius:18px 18px 46px 18px;padding:11px;box-shadow:0 20px 50px rgba(0,0,0,.7);border:4px solid #64748b;display:flex;flex-direction:column;gap:8px}
 .console-header{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:11px;font-weight:900;color:#475569}
 .led-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;margin-right:5px}
-#screen-bezel{background:#334155;padding:8px;border-radius:10px 10px 26px 10px;box-shadow:inset 0 4px 10px rgba(0,0,0,.6)}
-#game-screen{background:#f8fafc;border:4px solid #0f172a;border-radius:4px;height:min(505px,calc(100dvh - 185px));min-height:410px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#screen-bezel{background:#334155;padding:8px;border-radius:10px 10px 24px 10px;box-shadow:inset 0 4px 10px rgba(0,0,0,.6)}
+#game-screen{background:#f8fafc;border:4px solid #0f172a;border-radius:4px;height:430px;position:relative;overflow:hidden;display:flex;flex-direction:column}
 #hud-bar{background:#0f172a;color:#f8fafc;padding:6px 8px;font-size:11px;display:none;flex-direction:column;gap:4px;border-bottom:3px solid #334155}
 .hud-top-row{display:flex;justify-content:space-between;align-items:center;font-weight:900}
 .day-badge{background:#ef4444;color:#fff;padding:2px 6px;border-radius:4px;font-family:'Press Start 2P',monospace;font-size:10px}
@@ -27,64 +28,65 @@ html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#111827;col
 #tags-ribbon{background:#e2e8f0;padding:3px 8px;display:none;flex-wrap:wrap;gap:4px;border-bottom:2px solid #cbd5e1;font-size:10px;max-height:40px;overflow-y:auto}
 .tag-chip{background:#1e293b;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700}
 .tag-chip.bg-tag{background:#475569}.tag-chip.act-tag{background:#0369a1}.tag-chip.state-tag{background:#b91c1c}
-.view-panel{flex:1;display:none;flex-direction:column;padding:10px;overflow-y:auto}
+.view-panel{flex:1;display:none;flex-direction:column;padding:9px;overflow-y:auto}
 .view-panel.active{display:flex}
-#title-view{background:linear-gradient(180deg,#1e3a8a 0%,#3b82f6 58%,#306230 58%,#0f380f 100%);justify-content:space-between;align-items:center;text-align:center;padding:18px 14px}
-.pixel-title{font-family:'Press Start 2P','Noto Sans TC',monospace;font-size:24px;color:#fff;text-shadow:3px 3px 0 #0f172a,5px 5px 0 #facc15;margin-top:4px}
-#title-pixel-art{width:210px;height:122px;image-rendering:pixelated;border:4px solid #0f172a;border-radius:6px;background:#87ceeb;box-shadow:4px 4px 0 #0f172a}
-.subtitle-box,.pkmn-box{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:8px 10px;box-shadow:3px 3px 0 rgba(15,23,42,.25)}
-.pkmn-btn{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:8px 10px;font-family:inherit;font-size:12px;font-weight:700;color:#0f172a;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;box-shadow:2px 2px 0 #0f172a}
+#title-view{background:linear-gradient(180deg,#1e3a8a 0%,#3b82f6 58%,#306230 58%,#0f380f 100%);justify-content:space-between;align-items:center;text-align:center;padding:14px 12px}
+.pixel-title{font-family:'Press Start 2P','Noto Sans TC',monospace;font-size:23px;color:#fff;text-shadow:3px 3px 0 #0f172a,5px 5px 0 #facc15;margin-top:2px}
+#title-pixel-art{width:200px;height:116px;image-rendering:pixelated;border:4px solid #0f172a;border-radius:6px;background:#87ceeb;box-shadow:4px 4px 0 #0f172a}
+.subtitle-box,.pkmn-box{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:7px 9px;box-shadow:3px 3px 0 rgba(15,23,42,.25)}
+.pkmn-btn{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:7px 9px;font-family:inherit;font-size:12px;font-weight:700;color:#0f172a;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;box-shadow:2px 2px 0 #0f172a}
 .pkmn-btn:hover:not(:disabled){background:#fef08a;transform:translate(-1px,-1px)}
 .pkmn-btn:disabled{opacity:.45;cursor:not-allowed;background:#e2e8f0}
 .pkmn-arrow{font-family:'Press Start 2P',monospace;font-size:10px;color:#ef4444;flex-shrink:0}
-.family-archetype-card{background:#f8fafc;border:3px solid #0f172a;border-radius:6px;padding:10px;margin:6px 0}
+.family-archetype-card{background:#f8fafc;border:3px solid #0f172a;border-radius:6px;padding:8px;margin:5px 0}
 .archetype-badge{display:inline-block;background:#0f172a;color:#facc15;font-size:11px;font-weight:900;padding:2px 8px;border-radius:4px}
 .archetype-prob{display:inline-block;background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:6px}
-.archetype-title{font-size:16px;font-weight:900;margin:6px 0;border-bottom:2px dashed #cbd5e1;padding-bottom:4px}
+.archetype-title{font-size:15px;font-weight:900;margin:5px 0;border-bottom:2px dashed #cbd5e1;padding-bottom:4px}
 .jupas-band-section{border:2px solid #0f172a;border-radius:6px;padding:6px 8px;margin-bottom:6px}
 .jupas-band-a{background:#fef2f2}.jupas-band-b{background:#eff6ff}.jupas-band-c{background:#f0fdf4}
 .jupas-row{margin-bottom:5px}
 .jupas-row label{font-size:11px;font-weight:900;display:flex;justify-content:space-between;margin-bottom:2px}
 .jupas-select{width:100%;padding:5px;font-family:inherit;font-size:11px;font-weight:700;border:2px solid #0f172a;border-radius:4px;background:#fff}
-#map-view{padding:8px;gap:6px;background:#e2e8f0}
-#pixel-map-stage{position:relative;width:100%;height:172px;background-color:#306230;background-image:linear-gradient(45deg,#3f7a3f 25%,transparent 25%),linear-gradient(-45deg,#3f7a3f 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3f7a3f 75%),linear-gradient(-45deg,transparent 75%,#3f7a3f 75%);background-size:36px 36px;background-position:0 0,0 18px,18px -18px,-18px 0;border:4px solid #0f172a;border-radius:6px;overflow:hidden;flex-shrink:0}
+#map-view{padding:7px;gap:5px;background:#e2e8f0}
+#pixel-map-stage{position:relative;width:100%;height:156px;background-color:#306230;background-image:linear-gradient(45deg,#3f7a3f 25%,transparent 25%),linear-gradient(-45deg,#3f7a3f 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3f7a3f 75%),linear-gradient(-45deg,transparent 75%,#3f7a3f 75%);background-size:36px 36px;background-position:0 0,0 18px,18px -18px,-18px 0;border:4px solid #0f172a;border-radius:6px;overflow:hidden;flex-shrink:0}
 .map-road-v{position:absolute;top:0;bottom:0;left:41%;width:18%;background:#cbd5e1;border-left:2px solid #64748b;border-right:2px solid #64748b}
 .map-road-v::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#facc15 0 8px,transparent 8px 16px)}
 .map-road-h{position:absolute;left:0;right:0;top:41%;height:18%;background:#cbd5e1;border-top:2px solid #64748b;border-bottom:2px solid #64748b}
 .map-road-h::after{content:'';position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(to right,#facc15 0 10px,transparent 10px 20px)}
 .map-building-spot{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:3}
-.bldg-canvas{width:66px;height:44px;image-rendering:pixelated}
-.bldg-sign{background:#0f172a;color:#facc15;border:2px solid #fff;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:900;margin-top:-3px}
-#map-player-sprite{position:absolute;width:28px;height:36px;image-rendering:pixelated;z-index:5;transition:left .12s,top .12s;pointer-events:none}
+.bldg-canvas{width:62px;height:42px;image-rendering:pixelated}
+.bldg-sign{background:#0f172a;color:#facc15;border:2px solid #fff;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:900;margin-top:-3px}
+#map-player-sprite{position:absolute;width:26px;height:34px;image-rendering:pixelated;z-index:5;transition:left .12s,top .12s;pointer-events:none}
 #battle-view{background:linear-gradient(180deg,#f1f5f9 0%,#e2e8f0 55%,#cbd5e1 55%,#94a3b8 100%);justify-content:space-between}
-.battle-arena{position:relative;height:175px;width:100%}
-.enemy-hud,.player-hud{position:absolute;width:62%;background:#fff;border:3px solid #0f172a;border-radius:6px;padding:6px 8px}
-.enemy-hud{top:4px;left:4px}.player-hud{bottom:4px;right:4px}
-.enemy-sprite-box{position:absolute;top:6px;right:12px;width:82px;height:82px}
-.player-sprite-box{position:absolute;bottom:4px;left:14px;width:82px;height:82px}
-.battle-pixel-canvas{width:82px;height:82px;image-rendering:pixelated}
-.hp-bar-outer{width:100%;height:8px;background:#334155;border:2px solid #0f172a;border-radius:4px;overflow:hidden;margin-top:3px}
+.battle-arena{position:relative;height:160px;width:100%}
+.enemy-hud,.player-hud{position:absolute;width:62%;background:#fff;border:3px solid #0f172a;border-radius:6px;padding:5px 7px}
+.enemy-hud{top:2px;left:2px}.player-hud{bottom:2px;right:2px}
+.enemy-sprite-box{position:absolute;top:4px;right:10px;width:76px;height:76px}
+.player-sprite-box{position:absolute;bottom:2px;left:12px;width:76px;height:76px}
+.battle-pixel-canvas{width:76px;height:76px;image-rendering:pixelated}
+.hp-bar-outer{width:100%;height:7px;background:#334155;border:2px solid #0f172a;border-radius:4px;overflow:hidden;margin-top:2px}
 .hp-bar-inner{height:100%;background:#22c55e;transition:width .3s}
-.battle-moves-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-#event-view{justify-content:space-between;gap:8px}
-.event-header{background:#0f172a;color:#facc15;padding:8px 10px;border-radius:6px;font-weight:900;font-size:13px}
-.event-choices{display:flex;flex-direction:column;gap:6px}
-.exam-sheet{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:10px;font-size:12px;line-height:1.55}
-.exam-row{display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding:4px 0}
-.exam-total-box{background:#fef9c3;border:2px solid #ca8a04;border-radius:4px;padding:8px;margin-top:8px;text-align:center;font-weight:900;font-size:15px;color:#854d0e}
-#ending-view{background:#0f172a;color:#f8fafc;gap:8px}
-.rank-banner{background:#1e293b;border:3px solid #facc15;border-radius:8px;padding:10px;text-align:center}
-.rank-letter{font-family:'Press Start 2P',monospace;font-size:30px;color:#facc15;text-shadow:3px 3px 0 #b45309}
-.happiness-reveal{background:#1e1b4b;border:3px solid #a855f7;border-radius:8px;padding:9px 10px}
-.reality-box{background:#0f172a;border:1px solid #6366f1;border-radius:6px;padding:7px 8px;margin-top:6px;font-size:11px;color:#e0e7ff;line-height:1.5}
+.battle-moves-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+#event-view{justify-content:space-between;gap:7px}
+.event-header{background:#0f172a;color:#facc15;padding:7px 9px;border-radius:6px;font-weight:900;font-size:12.5px}
+.event-choices{display:flex;flex-direction:column;gap:5px}
+.exam-sheet{background:#fff;border:3px solid #0f172a;border-radius:6px;padding:8px;font-size:11.5px;line-height:1.5}
+.exam-row{display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding:3px 0}
+.exam-total-box{background:#fef9c3;border:2px solid #ca8a04;border-radius:4px;padding:6px;margin-top:6px;text-align:center;font-weight:900;font-size:14px;color:#854d0e}
+#ending-view{background:#0f172a;color:#f8fafc;gap:7px}
+.rank-banner{background:#1e293b;border:3px solid #facc15;border-radius:8px;padding:8px;text-align:center}
+.rank-letter{font-family:'Press Start 2P',monospace;font-size:26px;color:#facc15;text-shadow:3px 3px 0 #b45309}
+.happiness-reveal{background:#1e1b4b;border:3px solid #a855f7;border-radius:8px;padding:8px 9px}
+.reality-box{background:#0f172a;border:1px solid #6366f1;border-radius:6px;padding:6px 8px;margin-top:5px;font-size:11px;color:#e0e7ff;line-height:1.45}
 .reality-box b{color:#fde047}
-.motto-footer{text-align:center;font-size:11px;color:#fcd34d;font-weight:700;line-height:1.45;padding:4px 6px;border-top:1px dashed #334155}
-#controls-deck{display:flex;justify-content:space-between;align-items:center;padding:4px 14px 8px}
-.dpad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:2px}
+.motto-footer{text-align:center;font-size:10.5px;color:#fcd34d;font-weight:700;line-height:1.4;padding:4px 6px;border-top:1px dashed #334155}
+#controls-deck{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px;gap:6px}
+.dpad{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);gap:2px;flex-shrink:0}
 .dpad-btn{background:#1e293b;border:2px solid #0f172a;border-radius:6px;color:#94a3b8;font-weight:900;cursor:pointer}
-.ab-buttons{display:flex;gap:12px;transform:rotate(-18deg)}
-.ab-btn{width:46px;height:46px;border-radius:50%;background:#dc2626;border:3px solid #450a0a;color:#fff;font-family:'Press Start 2P',monospace;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #450a0a}
-.ab-btn.btn-b{background:#2563eb;border-color:#172554;box-shadow:0 4px 0 #172554;margin-top:12px}
+.center-deck{font-size:9.5px;color:#64748b;font-weight:900;text-align:center;white-space:nowrap;flex-shrink:0}
+.ab-buttons{display:flex;gap:10px;transform:rotate(-18deg);flex-shrink:0}
+.ab-btn{width:44px;height:44px;border-radius:50%;background:#dc2626;border:3px solid #450a0a;color:#fff;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;box-shadow:0 4px 0 #450a0a}
+.ab-btn.btn-b{background:#2563eb;border-color:#172554;box-shadow:0 4px 0 #172554;margin-top:10px}
 .shake-anim{animation:screenShake .35s ease}
 @keyframes screenShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
@@ -110,7 +112,7 @@ html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#111827;col
         <div class="pixel-title">RUN TO DSE</div>
         <canvas id="title-pixel-art" width="110" height="64"></canvas>
         <div class="subtitle-box">中五暑假起跑．倒數 300 日<br><span style="font-size:11px;color:#475569;font-weight:400">選科調整 × JUPAS / E-APP × 考場對決 × 放榜心理戰</span></div>
-        <button class="pkmn-btn" style="width:100%;justify-content:center;font-size:15px;background:#facc15" onclick="startSetup()"><span class="pkmn-arrow">▶</span> 開始新學年 (PRESS START)</button>
+        <button class="pkmn-btn" style="width:100%;justify-content:center;font-size:14px;background:#facc15" onclick="startSetup()"><span class="pkmn-arrow">▶</span> 開始新學年 (PRESS START)</button>
       </div>
 
       <div id="setup-view" class="view-panel" style="justify-content:space-between">
@@ -125,14 +127,14 @@ html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#111827;col
       <div id="map-view" class="view-panel">
         <div id="pixel-map-stage">
           <div class="map-road-v"></div><div class="map-road-h"></div>
-          <div class="map-building-spot" style="top:6px;left:9%" onclick="clickBuildingSpot('HOME')"><canvas id="bldg-canvas-HOME" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">屋企</span></div>
-          <div class="map-building-spot" style="top:6px;right:9%" onclick="clickBuildingSpot('LIBRARY')"><canvas id="bldg-canvas-LIBRARY" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">自修室</span></div>
-          <div class="map-building-spot" style="bottom:6px;left:9%" onclick="clickBuildingSpot('SHOP')"><canvas id="bldg-canvas-SHOP" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">便利店</span></div>
-          <div class="map-building-spot" style="bottom:6px;right:9%" onclick="clickBuildingSpot('TUTOR')"><canvas id="bldg-canvas-TUTOR" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">補習社</span></div>
+          <div class="map-building-spot" style="top:5px;left:9%" onclick="clickBuildingSpot('HOME')"><canvas id="bldg-canvas-HOME" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">屋企</span></div>
+          <div class="map-building-spot" style="top:5px;right:9%" onclick="clickBuildingSpot('LIBRARY')"><canvas id="bldg-canvas-LIBRARY" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">自修室</span></div>
+          <div class="map-building-spot" style="bottom:5px;left:9%" onclick="clickBuildingSpot('SHOP')"><canvas id="bldg-canvas-SHOP" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">便利店</span></div>
+          <div class="map-building-spot" style="bottom:5px;right:9%" onclick="clickBuildingSpot('TUTOR')"><canvas id="bldg-canvas-TUTOR" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">補習社</span></div>
           <canvas id="map-player-sprite" width="14" height="18" style="left:47%;top:42%"></canvas>
         </div>
-        <div class="pkmn-box" id="map-dialog" style="min-height:56px;font-size:12px;line-height:1.4">中五暑假開始！距離 DSE 仲有 300 日。</div>
-        <div id="map-quick-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:5px"></div>
+        <div class="pkmn-box" id="map-dialog" style="min-height:50px;font-size:11.5px;line-height:1.35">中五暑假開始！距離 DSE 仲有 300 日。</div>
+        <div id="map-quick-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
       </div>
 
       <div id="jupas-view" class="view-panel" style="gap:6px">
@@ -152,46 +154,46 @@ html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#111827;col
 
       <div id="event-view" class="view-panel">
         <div class="event-header" id="event-title">❗ 事件</div>
-        <div class="pkmn-box" id="event-desc" style="font-size:12.5px;line-height:1.5;flex:1;white-space:pre-line"></div>
+        <div class="pkmn-box" id="event-desc" style="font-size:12px;line-height:1.45;flex:1;white-space:pre-line"></div>
         <div class="event-choices" id="event-choices"></div>
       </div>
 
       <div id="battle-view" class="view-panel">
         <div class="battle-arena">
           <div class="enemy-hud">
-            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:12px"><span id="enemy-name">試卷進度</span><span id="enemy-lv" style="color:#dc2626">進行中</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:11.5px"><span id="enemy-name">試卷進度</span><span id="enemy-lv" style="color:#dc2626">進行中</span></div>
             <div class="hp-bar-outer"><div class="hp-bar-inner" id="enemy-hp-bar" style="width:0%"></div></div>
             <div style="font-size:10px;color:#64748b;text-align:right" id="enemy-hp-text">0%</div>
           </div>
           <div class="enemy-sprite-box"><canvas id="enemy-sprite-canvas" class="battle-pixel-canvas" width="42" height="42"></canvas></div>
           <div class="player-sprite-box"><canvas id="player-sprite-canvas" class="battle-pixel-canvas" width="42" height="42"></canvas></div>
           <div class="player-hud">
-            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:12px"><span>DSE 考生 (你)</span><span id="player-battle-stat" style="color:#2563eb">精神 100</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:11.5px"><span>DSE 考生 (你)</span><span id="player-battle-stat" style="color:#2563eb">精神 100</span></div>
             <div class="hp-bar-outer"><div class="hp-bar-inner" id="player-hp-bar" style="width:100%"></div></div>
             <div style="font-size:10px;color:#64748b;text-align:right" id="player-hp-text">100 / 100</div>
           </div>
         </div>
-        <div class="pkmn-box" id="battle-log" style="font-size:12px;min-height:54px;line-height:1.4">請選擇應對策略！</div>
+        <div class="pkmn-box" id="battle-log" style="font-size:11.5px;min-height:48px;line-height:1.35">請選擇應對策略！</div>
         <div class="battle-moves-grid" id="battle-moves"></div>
       </div>
 
       <div id="ending-view" class="view-panel">
-        <div class="rank-banner"><div style="font-size:11px;color:#94a3b8;font-weight:700">人生無悔度最終評價</div><div class="rank-letter" id="end-rank">S RANK</div><div style="font-size:15px;font-weight:900;color:#fff;margin-top:3px" id="end-title">無悔追夢者</div></div>
-        <div class="pkmn-box" style="color:#0f172a;font-size:11.5px;line-height:1.45;white-space:pre-line" id="end-summary"></div>
+        <div class="rank-banner"><div style="font-size:10.5px;color:#94a3b8;font-weight:700">人生無悔度最終評價</div><div class="rank-letter" id="end-rank">S RANK</div><div style="font-size:14px;font-weight:900;color:#fff;margin-top:2px" id="end-title">無悔追夢者</div></div>
+        <div class="pkmn-box" style="color:#0f172a;font-size:11.5px;line-height:1.4;white-space:pre-line" id="end-summary"></div>
         <div class="happiness-reveal">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:12px;font-weight:900;color:#e9d5ff">🎭 心理報告：你這 300 日真的快樂嗎？</span><span style="font-size:14px;font-weight:900;color:#facc15" id="end-happy-val">88%</span></div>
-          <div style="font-size:11.5px;color:#f1f5f9;line-height:1.45;white-space:pre-line" id="end-happy-desc"></div>
+          <div style="font-size:11px;color:#f1f5f9;line-height:1.4;white-space:pre-line" id="end-happy-desc"></div>
           <div class="reality-box" id="end-reality-fixed"></div>
           <div class="reality-box" id="end-reality-match"></div>
         </div>
         <div class="motto-footer">「出身或許沒法自選，試卷亦偶有風浪；但願這 300 日教會你的，不只是如何考好一場試，而是如何在現實與期望之間，溫柔而堅定地守住自己。」</div>
-        <button class="pkmn-btn" style="justify-content:center;background:#facc15;font-size:13px" onclick="resetGame()"><span class="pkmn-arrow">↻</span> 重新抽家庭盲盒再戰 300 日</button>
+        <button class="pkmn-btn" style="justify-content:center;background:#facc15;font-size:12.5px" onclick="resetGame()"><span class="pkmn-arrow">↻</span> 重新抽家庭盲盒再戰 300 日</button>
       </div>
     </div>
   </div>
   <div id="controls-deck">
     <div class="dpad"><div></div><button class="dpad-btn" onclick="movePlayer(0,-1)">▲</button><div></div><button class="dpad-btn" onclick="movePlayer(-1,0)">◀</button><div class="dpad-btn"></div><button class="dpad-btn" onclick="movePlayer(1,0)">▶</button><div></div><button class="dpad-btn" onclick="movePlayer(0,1)">▼</button><div></div></div>
-    <div style="font-size:10px;color:#64748b;font-weight:900;text-align:center">SELECT / START<br><button onclick="toggleSound()" id="sound-btn" style="margin-top:4px;background:#475569;color:#fff;border:none;border-radius:10px;padding:3px 10px;font-size:10px;cursor:pointer">🔊 音效: 開</button></div>
+    <div class="center-deck">SELECT / START<br><button onclick="toggleSound()" id="sound-btn" style="margin-top:4px;background:#475569;color:#fff;border:none;border-radius:10px;padding:3px 9px;font-size:10px;cursor:pointer;white-space:nowrap">🔊 音效: 開</button></div>
     <div class="ab-buttons"><button class="ab-btn btn-b" onclick="handleBtnB()">B</button><button class="ab-btn" onclick="handleBtnA()">A</button></div>
   </div>
 </div>
@@ -483,8 +485,8 @@ function renderExamMoves(){
     {name:'🔥 意志背水一戰',desc:(state.health<45||state.stamina<35)?'⚠️狀態差易睇錯題':'高推進｜耗精神',fn:()=>execExamMove('WILL')},
     {name:`🌬️ 深呼吸定神 (${ctx.breathCount})`,desc:`回精神｜${breathWarn}`,fn:()=>execExamMove('BREATH')}
   ].forEach(m=>{
-    const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='6px 7px';
-    b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11.5px">${m.name}</div><div style="font-size:9.5px;color:#64748b">${m.desc}</div></div>`;
+    const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='5px 6px';
+    b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11px">${m.name}</div><div style="font-size:9.5px;color:#64748b">${m.desc}</div></div>`;
     b.onclick=m.fn;grid.appendChild(b);
   });
 }
@@ -583,7 +585,7 @@ function finishExamResult(){
 
 function enterMap(msg){switchView('map-view');if(msg)document.getElementById('map-dialog').innerText=msg;initAllPixelSprites();renderQuickActions()}
 function clickBuildingSpot(id){const b=BUILDINGS.find(i=>i.id===id);if(!b)return;state.playerPos={x:b.x,y:b.y===2?3:6};state.stepCount++;renderMapPlayerSprite();interactBuilding(b)}
-function renderQuickActions(){const c=document.getElementById('map-quick-actions');if(!c)return;c.innerHTML='';BUILDINGS.forEach(b=>{const btn=document.createElement('button');btn.className='pkmn-btn';btn.style.padding='7px 8px';btn.innerHTML=`<span class="pkmn-arrow">▶</span><span>前往 ${b.name}</span>`;btn.onclick=()=>clickBuildingSpot(b.id);c.appendChild(btn)})}
+function renderQuickActions(){const c=document.getElementById('map-quick-actions');if(!c)return;c.innerHTML='';BUILDINGS.forEach(b=>{const btn=document.createElement('button');btn.className='pkmn-btn';btn.style.padding='6px 7px';btn.innerHTML=`<span class="pkmn-arrow">▶</span><span>前往 ${b.name}</span>`;btn.onclick=()=>clickBuildingSpot(b.id);c.appendChild(btn)})}
 function movePlayer(dx,dy){if(state.currentView!=='map-view')return;sfxSelect();state.playerPos.x=Math.max(0,Math.min(10,state.playerPos.x+dx));state.playerPos.y=Math.max(0,Math.min(9,state.playerPos.y+dy));state.stepCount++;renderMapPlayerSprite();renderQuickActions();const near=BUILDINGS.find(b=>Math.abs(b.x-state.playerPos.x)<=1&&Math.abs(b.y-state.playerPos.y)<=1);document.getElementById('map-dialog').innerText=near?`【${near.name}】${near.desc}（按 A 掣進入）`:'點擊建築或按下方地點按鈕規劃備戰！'}
 function handleBtnA(){if(state.currentView==='title-view')startSetup();else if(state.currentView==='setup-view')confirmStartSummer();else if(state.currentView==='map-view'){const near=BUILDINGS.find(b=>Math.abs(b.x-state.playerPos.x)<=1&&Math.abs(b.y-state.playerPos.y)<=1);if(near)interactBuilding(near)}}
 function handleBtnB(){if(state.currentView==='map-view'){sfxSelect();renderQuickActions();document.getElementById('map-dialog').innerText=state.goal?`目前 A1 志願：${state.goal.uni} ${state.goal.name} (門檻 ${state.goal.reqScore} 分)`:'尚未到達中六 JUPAS 填報期'}}
@@ -612,7 +614,7 @@ function interactBuilding(b){
   addActionBtn(a,'🔙 返回地圖',()=>enterMap('返到街頭，繼續規劃你嘅 300 日！'));
 }
 
-function addActionBtn(p,t,fn,dis=false){const b=document.createElement('button');b.className='pkmn-btn';b.style.fontSize='11px';b.style.padding='6px 7px';b.disabled=dis;b.innerHTML=`<span class="pkmn-arrow">▶</span><span>${t}</span>`;b.onclick=fn;p.appendChild(b)}
+function addActionBtn(p,t,fn,dis=false){const b=document.createElement('button');b.className='pkmn-btn';b.style.fontSize='11px';b.style.padding='5px 6px';b.disabled=dis;b.innerHTML=`<span class="pkmn-arrow">▶</span><span>${t}</span>`;b.onclick=fn;p.appendChild(b)}
 
 function executeTurn(delta,txt){
   sfxConfirm();modifyStats(delta);
@@ -648,7 +650,7 @@ function startStage5Deployment(finalScore){
       {name:'💰 經濟獨立宣言',desc:state.tags.has('ACT_SELF_FUNDED')?'威力暴增！':'底氣不足',fn:()=>parentAttack(state.tags.has('ACT_SELF_FUNDED')?65:22,state.tags.has('ACT_SELF_FUNDED')?'「我有自己賺返嚟嘅積蓄交學費！」父母頓時無言！':'銀包底氣不足，氣勢弱咗一截。')},
       {name:'❤️ 誠懇溝通承諾',desc:'緩和家庭冷戰',fn:()=>{modifyStats({happy:8});parentAttack(28,'你承諾為自己選擇負全責，父母態度軟化。')}},
       {name:'🏳️ 妥協改報專科',desc:'放棄本命科',fn:()=>{modifyStats({will:-50,happy:-18});finalizeEnding('HIGH_SCORE_PUPPET',null)}}
-    ].forEach(m=>{const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='7px';b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:12px">${m.name}</div><div style="font-size:10px;color:#64748b">${m.desc}</div></div>`;b.onclick=m.fn;g.appendChild(b)});
+    ].forEach(m=>{const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='6px';b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11.5px">${m.name}</div><div style="font-size:10px;color:#64748b">${m.desc}</div></div>`;b.onclick=m.fn;g.appendChild(b)});
     switchView('battle-view');return;
   }
 
