@@ -713,7 +713,7 @@ function interactBuilding(b){
   if(b.id==='HOME'){
     d.innerText=`回到【屋企】(${state.family.archetype.title})。(消耗 15 日)`;
     const restMult=state.mentalCrisisCount>0?.5:1;
-    const rStam=Math.round(10*restMult),rHp=Math.round(10*restMult);
+    const rStam=Math.round(5*restMult),rHp=Math.round(5*restMult);
     const restNote=state.mentalCrisisCount>0?'｜⚠️爆煲後恢復減半':'';
     addActionBtn(a,`🛌 準時瞓覺休息 (+${rStam}精神, +${rHp}健康${restNote})`,()=>executeTurn({stam:rStam,hp:rHp,happy:4,days:15},state.mentalCrisisCount>0?'由於之前曾經身心透支，瞓覺恢復效率大不如前……':'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
     const hs=state.tags.has('ENV_CROWDED')?.55:1.05;
@@ -728,8 +728,8 @@ function interactBuilding(b){
     addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15},'你拎咗份免費試題冊返去自己研究。'));
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
-    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$60, +2.0分, +10精神, -12健康)',()=>executeTurn({money:-60,score:2.0,stam:10,hp:-12,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
-    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +10精神)',()=>executeTurn({money:-120,hp:16,stam:10,happy:4,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
+    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$60, +2.0分, +5精神, -12健康)',()=>executeTurn({money:-60,score:2.0,stam:10,hp:-12,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
+    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +5精神)',()=>executeTurn({money:-120,hp:16,stam:10,happy:4,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
     addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
   }
   addActionBtn(a,'🔙 返回地圖',()=>enterMap('返到街頭，繼續規劃你嘅 300 日！'));
