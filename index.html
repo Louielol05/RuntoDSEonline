@@ -25,6 +25,7 @@ body{display:block;padding:8px 0}
 .day-badge{background:#ef4444;color:#fff;padding:2px 5px;border-radius:4px;font-family:'Press Start 2P',monospace;font-size:9.5px;white-space:nowrap;flex-shrink:0}
 .phase-badge{background:#3b82f6;color:#fff;padding:2px 5px;border-radius:4px;font-size:10.5px;white-space:nowrap;flex-shrink:0}
 #hud-goal{font-size:10px;color:#facc15;text-align:right;line-height:1.25;white-space:nowrap}
+#hud-goal{font-size:10px;color:#facc15;text-align:right;line-height:1.25;white-space:nowrap}
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#1e293b;padding:4px;border-radius:4px}
 .stat-item{display:flex;flex-direction:column;align-items:center;font-size:10px}
 .stat-val{font-weight:900;font-size:12px}
@@ -416,8 +417,9 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
   if(will<0){if(state.health<35)will*=1.35;if(state.tags.has('ACT_SELF_FUNDED')||state.tags.has('ACT_PARTTIME'))will*=.75}
   state.score=Math.min(35,Math.max(5,Number((state.score+score).toFixed(1))));
   state.willpower=Math.min(100,Math.max(0,Math.round(state.willpower+will)));
-  state.stamina=Math.min(100,Math.max(0,Math.round(state.stamina+stam)));
-  state.health=Math.min(100,Math.max(0,Math.round(state.health+hp)));
+  const roundHalfOrInt=v=>Math.abs((v%1)-0.5)<0.01?Number(v.toFixed(1)):Math.round(v);
+  state.stamina=Math.min(100,Math.max(0,roundHalfOrInt(state.stamina+stam)));
+  state.health=Math.min(100,Math.max(0,roundHalfOrInt(state.health+hp)));
   state.money=Math.max(0,Math.round(state.money+money));
   let hd=happy;
   if(hd>0){
@@ -430,9 +432,11 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
   }
   if(state.stamina<30||state.health<35)hd-=5;
   if(state.tags.has('STATE_COLDWAR')&&Math.random()<.5)hd-=1;
+  if(state.tags.has('STYLE_NEGLECT'))hd-=0.5;
+  if(state.tags.has('STYLE_HELICOPTER'))hd-=1;
   if(state.stamina>=75&&state.health>=75&&state.happiness<88)hd+=1;
   if(state.goal&&state.score>=state.goal.reqScore&&state.happiness<92)hd+=1;
-  state.happiness=Math.min(110,Math.max(15,Math.round(state.happiness+hd)));
+  state.happiness=Math.min(110,Math.max(15,Number((state.happiness+hd).toFixed(1))));
   if(days>0){state.daysLeft=Math.max(0,state.daysLeft-days);if(state.stamina<25){state.health=Math.max(5,state.health-Math.ceil(days*.6));addTag('STATE_BURNOUT','⚠️腦閉塞')}else removeTag('STATE_BURNOUT')}
   updateHUD();
 }
@@ -461,8 +465,8 @@ function updateHUD(){
   document.getElementById('hud-goal').innerHTML=state.goal?`A1:${state.goal.label}<br>(${state.goal.reqScore}分)${state.eappApplied?'+EAPP':''}`:'尚未填報<br>JUPAS';
   document.getElementById('val-score').innerText=state.score.toFixed(1);document.getElementById('bar-score').style.width=`${(state.score/35)*100}%`;
   document.getElementById('val-will').innerText=`${state.willpower}%`;document.getElementById('bar-will').style.width=`${state.willpower}%`;
-  document.getElementById('val-stam').innerText=state.stamina;document.getElementById('bar-stam').style.width=`${state.stamina}%`;document.getElementById('bar-stam').style.background=state.stamina<30?'#ef4444':'#facc15';
-  document.getElementById('val-hp').innerText=state.health;document.getElementById('bar-hp').style.width=`${state.health}%`;document.getElementById('bar-hp').style.background=state.health<35?'#ef4444':'#4ade80';
+  document.getElementById('val-stam').innerText=Math.round(state.stamina);document.getElementById('bar-stam').style.width=`${state.stamina}%`;document.getElementById('bar-stam').style.background=state.stamina<30?'#ef4444':'#facc15';
+  document.getElementById('val-hp').innerText=Math.round(state.health);document.getElementById('bar-hp').style.width=`${state.health}%`;document.getElementById('bar-hp').style.background=state.health<35?'#ef4444':'#4ade80';
   document.getElementById('val-money').innerText=`$${state.money}`;document.getElementById('bar-money').style.width=`${Math.min(100,(state.money/3000)*100)}%`;
 }
 
@@ -598,8 +602,8 @@ function updateExamBattleUI(){
   document.getElementById('enemy-hp-text').innerText=`試卷完成度：${ctx.comp}% / 100%`;
   document.getElementById('enemy-lv').innerText=`完成度 ${ctx.comp}%`;
   document.getElementById('player-hp-bar').style.width=`${ctx.playerHp}%`;
-  document.getElementById('player-hp-text').innerText=`精神耐力：${ctx.playerHp} / 100`;
-  document.getElementById('player-battle-stat').innerText=`健康 ${state.health}`;
+  document.getElementById('player-hp-text').innerText=`精神耐力：${Math.round(ctx.playerHp)} / 100`;
+  document.getElementById('player-battle-stat').innerText=`健康 ${Math.round(state.health)}`;
 }
 
 function renderExamMoves(){
@@ -722,7 +726,7 @@ function interactBuilding(b){
   if(b.id==='HOME'){
     d.innerText=`回到【屋企】(${state.family.archetype.title})。(消耗 15 日)`;
     const restMult=state.mentalCrisisCount>0?.5:1;
-    const rStam=Math.round(5*restMult),rHp=Math.round(5*restMult);
+    const rStam=Number((5*restMult).toFixed(1)),rHp=Number((5*restMult).toFixed(1));
     const restNote=state.mentalCrisisCount>0?'｜⚠️爆煲後恢復減半':'';
     addActionBtn(a,`🛌 準時瞓覺休息 (+${rStam}精神, +${rHp}健康${restNote})`,()=>executeTurn({stam:rStam,hp:rHp,happy:2,days:15},state.mentalCrisisCount>0?'由於之前曾經身心透支，瞓覺恢復效率大不如前……':'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
     const hs=state.tags.has('ENV_CROWDED')?.55:1.05;
@@ -931,4 +935,3 @@ window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')movePlay
 </script>
 </body>
 </html>
-
