@@ -419,12 +419,20 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
   state.health=Math.min(100,Math.max(0,Math.round(state.health+hp)));
   state.money=Math.max(0,Math.round(state.money+money));
   let hd=happy;
-  if(state.stamina<30)hd-=1;if(state.health<35)hd-=1;
+  if(hd>0){
+    if(state.stamina>=75&&state.health>=75)hd*=2;
+    else if(state.stamina<30||state.health<35)hd*=0.60;
+    else if(state.stamina<45||state.health<45)hd*=0.80;
+  }else if(hd<0){
+    if(state.stamina<30||state.health<35)hd*=2;
+    else if(state.stamina<45||state.health<45)hd*=1.50;
+  }
+  if(state.stamina<30||state.health<35)hd-=5;
   if(state.tags.has('STATE_COLDWAR')&&Math.random()<.5)hd-=1;
   if(state.stamina>=75&&state.health>=75&&state.happiness<88)hd+=1;
   if(state.goal&&state.score>=state.goal.reqScore&&state.happiness<92)hd+=1;
   state.happiness=Math.min(110,Math.max(15,Math.round(state.happiness+hd)));
-  if(days>0){state.daysLeft=Math.max(0,state.daysLeft-days);if(state.stamina<25){state.health=Math.max(5,state.health-Math.ceil(days*.6));addTag('STATE_BURNOUT','⚠️腦閉塞爆煲')}else removeTag('STATE_BURNOUT')}
+  if(days>0){state.daysLeft=Math.max(0,state.daysLeft-days);if(state.stamina<25){state.health=Math.max(5,state.health-Math.ceil(days*.6));addTag('STATE_BURNOUT','⚠️腦閉塞')}else removeTag('STATE_BURNOUT')}
   updateHUD();
 }
 
@@ -715,13 +723,13 @@ function interactBuilding(b){
     const restMult=state.mentalCrisisCount>0?.5:1;
     const rStam=Math.round(5*restMult),rHp=Math.round(5*restMult);
     const restNote=state.mentalCrisisCount>0?'｜⚠️爆煲後恢復減半':'';
-    addActionBtn(a,`🛌 準時瞓覺休息 (+${rStam}精神, +${rHp}健康${restNote})`,()=>executeTurn({stam:rStam,hp:rHp,happy:4,days:15},state.mentalCrisisCount>0?'由於之前曾經身心透支，瞓覺恢復效率大不如前……':'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
+    addActionBtn(a,`🛌 準時瞓覺休息 (+${rStam}精神, +${rHp}健康${restNote})`,()=>executeTurn({stam:rStam,hp:rHp,happy:2,days:15},state.mentalCrisisCount>0?'由於之前曾經身心透支，瞓覺恢復效率大不如前……':'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
     const hs=state.tags.has('ENV_CROWDED')?.55:1.05;
     addActionBtn(a,`📖 在家溫書 (+${hs}分, -18精神${state.tags.has('ENV_CROWDED')?'｜⚠️太嘈':''})`,()=>executeTurn({score:hs,stam:-18,happy:state.tags.has('ENV_CROWDED')?-2:0,days:15},'你喺書檯溫習，完成咗一輪複習進度。'));
   }else if(b.id==='LIBRARY'){
     d.innerText=`來到【公共圖書館自修室】(已操卷 ${state.pastPaperCount} 次)。(消耗 15 日)`;
     addActionBtn(a,'📝 專注操 Past Paper (+2.3分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.3,stam:-20,hp:-3,days:15},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
-    addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:5,days:15},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
+    addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:2,days:15},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
   }else if(b.id==='TUTOR'){
     d.innerText='來到【補習社】。(消耗 15 日)';
     addActionBtn(a,'💎 報讀精讀班 (-$450, +2.9分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.9,stam:-15,days:15},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
@@ -729,7 +737,7 @@ function interactBuilding(b){
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
     addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$60, +2.0分, +5精神, -12健康)',()=>executeTurn({money:-60,score:2.0,stam:10,hp:-12,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
-    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +5精神)',()=>executeTurn({money:-120,hp:16,stam:10,happy:4,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
+    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +5精神)',()=>executeTurn({money:-120,hp:16,stam:10,happy:2,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
     addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
   }
   addActionBtn(a,'🔙 返回地圖',()=>enterMap('返到街頭，繼續規劃你嘅 300 日！'));
@@ -761,8 +769,24 @@ sfxAlert();state.mentalCrisisCount++;addTag('STATE_CRISIS',`💔壓力爆煲×${
   checkAndRunMilestones(txt+allowNote);
 }
 
+const NEGATIVE_EVENTS = [
+  'EVT_JUPAS_CHECK',
+  'EVT_SIBLING_CARE',
+  'EVT_PEER_DISTANCE',
+  'EVT_SCHOOL_BULLY',
+  'EVT_TEACHER_TARGET',
+  'EVT_SOCIAL_FOMO',
+  'EVT_NEGLECT_SILENCE',
+  'EVT_LEGACY_DINNER',
+  'EVT_POOR_EMERGENCY'
+];
+
 function showEvent(evt){
-  sfxAlert();document.getElementById('event-title').innerText=evt.title;document.getElementById('event-desc').innerText=typeof evt.desc==='function'?evt.desc():evt.desc;
+  sfxAlert();
+  if(evt.id && NEGATIVE_EVENTS.includes(evt.id)){
+    modifyStats({happy:-5});
+  }
+  document.getElementById('event-title').innerText=evt.title;document.getElementById('event-desc').innerText=typeof evt.desc==='function'?evt.desc():evt.desc;
   const b=document.getElementById('event-choices');b.innerHTML='';
   evt.choices.forEach(c=>{const lk=(c.reqTag&&!state.tags.has(c.reqTag))||(c.reqMoney&&state.money<c.reqMoney)||(c.reqWill&&state.willpower<c.reqWill),btn=document.createElement('button');btn.className='pkmn-btn';btn.disabled=lk;btn.innerHTML=`<span class="pkmn-arrow">▶</span><div>${typeof c.text==='function'?c.text():c.text}${lk?' <span style="color:#dc2626;font-size:10px">(條件未足)</span>':''}</div>`;btn.onclick=()=>c.effect();b.appendChild(btn)});
   switchView('event-view');
