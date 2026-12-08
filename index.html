@@ -874,12 +874,12 @@ function finalizeEnding(code,prog){
   const h=Math.min(100,Math.max(5,Math.round(baseHappy*(bodyPct/100)*(willPct/100)*crisisMult)));
   state.happiness=h;
 
-  const totalBalance=(r.admScore*0.5)+(h*0.5);
+  const totalBalance=(r.admScore*0.45)+(h*0.55);
   let finalRank='D RANK';
-  if(totalBalance>=88&&state.mentalCrisisCount===0)finalRank='S RANK';
-  else if(totalBalance>=76)finalRank='A RANK';
-  else if(totalBalance>=62)finalRank='B RANK';
-  else if(totalBalance>=48)finalRank='C RANK';
+  if(totalBalance>=90&&state.mentalCrisisCount===0)finalRank='S RANK';
+  else if(totalBalance>=80)finalRank='A RANK';
+  else if(totalBalance>=70)finalRank='B RANK';
+  else if(totalBalance>=50)finalRank='C RANK';
 
   let tierText='🌤️ 有笑有淚',tierBg='#2563eb';
   if(h>=72){tierText='✨ 內心豐盈';tierBg='#16a34a'}
