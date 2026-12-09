@@ -882,14 +882,13 @@ function finalizeEnding(code,prog){
   const r=E[code]||E.ONE_POINT_REGRET;
 
   const baseHappy=Math.min(115,Math.max(15,state.happiness+(r.hDelta||0)));
-  const bodyPct=Math.round((0.40+0.60*((state.health+state.stamina)/200))*100);
-  const willPct=Math.round((0.50+0.50*(state.willpower/100))*100);
-  const calcMult=x=>x>80?1.10:(x>75?1.05:(x>32.5?1.0:(x/100)));
+  const bodyPct=Math.round((state.health+state.stamina)/2);
+  const willPct=Math.round(state.willpower);
+  const calcMult=x=>x>85?1.10:(x>75?1.05:(x>45?1.0:(x>=32.5?0.90:0.50)));
   const bodyMult=calcMult((state.health+state.stamina)/2);
   const willMult=calcMult(state.willpower);
   const crisisMult=state.mentalCrisisCount>0?Math.pow(0.75,state.mentalCrisisCount):1.0;
-  const h=Math.min(100,Math.max(5,Math.round(baseHappy*bodyMult*willMult*crisisMult)));
-  state.happiness=h;
+  const h=Math.min(100,Math.max(0,Math.round(baseHappy*bodyMult*willMult*crisisMult)));
 
   const totalBalance=(r.admScore*0.45)+(h*0.55);
   let finalRank='D RANK';
