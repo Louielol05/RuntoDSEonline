@@ -481,7 +481,7 @@ function startSetup(){
   const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart,env.descPart,dyn.descPart].filter(Boolean).join(' ');
   state.family={econ,style,env,dyn,archetype:{badge:style.badge,title,narrative}};
   state.score=Number(Math.max(10,Math.min(18,13.5+(econ.scoreMod||0)+(load.scoreMod||0))).toFixed(1));
-  state.willpower=Math.max(40,Math.min(85,65+(style.willMod||0)+(dyn.willMod||0)));
+  state.willpower=Math.max(35,Math.min(70,50+(style.willMod||0)+(dyn.willMod||0)));
   state.stamina=Math.max(45,Math.min(85,65+(econ.stamMod||0)+(style.stamMod||0)+(env.stamMod||0)+(dyn.stamMod||0)+(load.stamMod||0)));
   state.health=Math.max(55,Math.min(90,75+(econ.hpMod||0)+(env.hpMod||0)+(dyn.hpMod||0)));
   state.money=econ.initMoney;state.happiness=Math.max(45,Math.min(80,62+econ.happyMod+style.happyMod+env.happyMod+dyn.happyMod));
@@ -820,7 +820,7 @@ function startStage5Deployment(finalScore){
       {name:'📊 理性數據分析',desc:'以高分實力說服',fn:()=>parentAttack(Math.round(32+Math.max(0,(state.score-reqA1)*8)),'你拎出成績單冷靜分析前景！')},
       {name:'💰 經濟獨立宣言',desc:state.tags.has('ACT_SELF_FUNDED')?'威力暴增！':'底氣不足',fn:()=>parentAttack(state.tags.has('ACT_SELF_FUNDED')?65:22,state.tags.has('ACT_SELF_FUNDED')?'「我有自己賺返嚟嘅積蓄交學費！」父母頓時無言！':'銀包底氣不足，氣勢弱咗一截。')},
       {name:'❤️ 誠懇溝通承諾',desc:'緩和家庭冷戰',fn:()=>{modifyStats({happy:8});parentAttack(28,'你承諾為自己選擇負全責，父母態度軟化。')}},
-      {name:'🏳️ 妥協改報專科',desc:'放棄本命科',fn:()=>{modifyStats({will:-50,happy:-18});finalizeEnding('HIGH_SCORE_PUPPET',null)}}
+      {name:'🏳️ 妥協改報專科',desc:'放棄本命科',fn:()=>{state.willpower=Math.round(state.willpower*0.30);modifyStats({happy:-18});finalizeEnding('HIGH_SCORE_PUPPET',null)}}
     ].forEach(m=>{const b=document.createElement('button');b.className='pkmn-btn';b.style.padding='6px';b.innerHTML=`<span class="pkmn-arrow">▶</span><div><div style="font-size:11.5px">${m.name}</div><div style="font-size:10px;color:#64748b">${m.desc}</div></div>`;b.onclick=m.fn;g.appendChild(b)});
     switchView('battle-view');return;
   }
@@ -847,7 +847,7 @@ function startStage5Deployment(finalScore){
 function parentAttack(dmg,msg){
   sfxHit();const c=state.battleContext;c.enemyHp=Math.max(0,c.enemyHp-dmg);updateParentBattleBars();
   if(c.enemyHp<=0){document.getElementById('battle-log').innerText=`${msg}\n你成功說服屋企人，守住咗自己嘅 JUPAS 選擇！`;setTimeout(()=>finalizeEnding('KEEP_DREAM',state.goal),1300);return}
-  setTimeout(()=>{let e=26+(state.tags.has('ACT_TUTOR_DEBT')?12:0)+(state.health<40?10:0);c.playerHp=Math.max(0,c.playerHp-e);state.willpower=c.playerHp;updateHUD();updateParentBattleBars();document.getElementById('game-screen').classList.add('shake-anim');setTimeout(()=>document.getElementById('game-screen').classList.remove('shake-anim'),350);document.getElementById('battle-log').innerText=`${msg}\n父母發動勸說攻勢，動搖你 ${e} 點意志！`;if(c.playerHp<=0){document.getElementById('battle-log').innerText='❌【反對無效】意志力被擊潰，被迫將 Band A1 改為穩定專科……';modifyStats({happy:-16});setTimeout(()=>finalizeEnding('HIGH_SCORE_PUPPET',null),1300)}},400);
+  setTimeout(()=>{let e=26+(state.tags.has('ACT_TUTOR_DEBT')?12:0)+(state.health<40?10:0);c.playerHp=Math.max(0,c.playerHp-e);state.willpower=c.playerHp;updateHUD();updateParentBattleBars();document.getElementById('game-screen').classList.add('shake-anim');setTimeout(()=>document.getElementById('game-screen').classList.remove('shake-anim'),350);document.getElementById('battle-log').innerText=`${msg}\n父母發動勸說攻勢，動搖你 ${e} 點意志！`;if(c.playerHp<=0){state.willpower=25;updateHUD();document.getElementById('battle-log').innerText='❌【反對無效】意志力被擊潰，被迫將 Band A1 改為穩定專科……';modifyStats({happy:-16});setTimeout(()=>finalizeEnding('HIGH_SCORE_PUPPET',null),1300)}},400);
 }
 
 function updateParentBattleBars(){const c=state.battleContext;document.getElementById('enemy-hp-bar').style.width=`${c.enemyHp}%`;document.getElementById('enemy-hp-text').innerText=`${c.enemyHp} / 100`;document.getElementById('player-hp-bar').style.width=`${c.playerHp}%`;document.getElementById('player-hp-text').innerText=`${c.playerHp} / 100`;document.getElementById('player-battle-stat').innerText=`意志 ${c.playerHp}%`}
