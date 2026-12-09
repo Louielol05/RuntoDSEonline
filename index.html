@@ -235,7 +235,7 @@ const state={
   milestonesDone:new Set(),jupasSubmitted:false,jupasChoices:[],eappApplied:false,
   eappProgram:null,goal:null,jupasA1Forced:false,playerPos:{x:5,y:4},stepCount:0,
   currentView:'title-view',battleContext:null,usedEvents:new Set(),eventQueue:[],
-  summerChoice:null,mentalCrisisCount:0,hadBullyTolerate:false,hadPeerDistance:false,
+  summerChoice:null,mentalCrisisCount:0,hadBullyTolerate:false,bullyProb:null,hadPeerDistance:false,
   hadSocialFomo:false,hadSiblingCare:false,lastAllowanceDay:300
 };
 
@@ -340,17 +340,16 @@ const EVENT_DECK=[
     {text:'📚 專注眼前目標：「考完 DSE 再算啦！」（+1.1分, +4意志, -8精神）',effect:()=>{state.usedEvents.add('EVT_PEER_DISTANCE');state.hadPeerDistance=true;modifyStats({score:1.1,will:4,stam:-8,happy:-8});nextQueuedEvent('你將社交放埋一邊獨自埋首苦讀，成績推進但感覺有啲孤單。')}},
     {text:'🥀 默默退出共同群組，獨自鑽牛角尖（-12精神, -5意志）',effect:()=>{state.usedEvents.add('EVT_PEER_DISTANCE');state.hadPeerDistance=true;modifyStats({stam:-12,will:-5,happy:-12});nextQueuedEvent('你收埋自己唔再主動聯絡同學，孤獨感令備戰壓力更沉重。')}}
   ]},
-  {id:'EVT_SCHOOL_BULLY',prob:.32,condition:()=>state.daysLeft<=205&&!state.usedEvents.has('EVT_SCHOOL_BULLY'),title:'👊 校園排擠：同學冷嘲熱諷與針對',desc:()=>'班上有幾個搞事同學成日針對你——喺背後笑你「死讀書書呆子／窮酸／發白日夢」，甚至故意收埋你份筆記！',choices:[
-    {text:'🛡️ 冷靜企硬反擊＋向班主任／社工反映（+8意志, -8精神）',effect:()=>{state.usedEvents.add('EVT_SCHOOL_BULLY');addTag('STATE_MENTOR','🌟師長力撐');modifyStats({will:8,stam:-8,happy:2});nextQueuedEvent('班主任嚴肅介入處理，搞事同學唔敢再埋身針對你！')}},
-    {text:'🗣️ 當眾有理有據反駁：「考好你自己先啦！」（需意志 ≥ 60%）',reqWill:60,effect:()=>{state.usedEvents.add('EVT_SCHOOL_BULLY');modifyStats({will:7,stam:-6,happy:2});nextQueuedEvent('你氣場全開反駁令對方當場語塞，成功震懾住佢哋！')}},
-    {text:'🎧 轉去公共自修室避開佢哋（+0.6分, -8精神｜⚠️可能再發）',effect:()=>{state.hadBullyTolerate=true;modifyStats({score:.6,stam:-8,happy:-6});nextQueuedEvent('你暫時避開咗佢哋，但因為無正面處理，佢哋之後可能仲會再針對你……')}},
-    {text:'🤐 忍氣吞聲死頂，當聽唔到（-12精神, -6意志｜⚠️可能再發）',effect:()=>{state.hadBullyTolerate=true;modifyStats({stam:-12,will:-6,happy:-11});nextQueuedEvent('你選擇沉默忍讓，但對方見你唔敢出聲，日後好可能會變本加厲！')}}
+  {id:'EVT_SCHOOL_BULLY',prob:.32,condition:()=>state.daysLeft<=205,title:'👊 校園排擠：同學冷嘲熱諷與針對',desc:()=>'班上有幾個搞事同學成日針對你——喺背後笑你「死讀書書呆子／窮酸／發白日夢」，甚至故意收埋你份筆記！',choices:[
+    {text:'🛡️ 冷靜企硬反擊＋向班主任／社工反映（+8意志, -8精神）',effect:()=>{state.bullyProb=.12;addTag('STATE_MENTOR','🌟師長力撐');modifyStats({will:8,stam:-8,happy:2});nextQueuedEvent('班主任嚴肅介入處理，搞事同學唔敢再明目張膽針對你！')}},
+    {text:'🗣️ 當眾有理有據反駁：「考好你自己先啦！」（需意志 ≥ 60%）',reqWill:60,effect:()=>{state.bullyProb=.20;modifyStats({will:7,stam:-6,happy:2});nextQueuedEvent('你氣場全開反駁令對方當場語塞，暫時震懾住佢哋！')}},
+    {text:'🎧 轉去公共自修室避開佢哋（+0.6分, -8精神）',effect:()=>{state.bullyProb=.38;state.hadBullyTolerate=true;modifyStats({score:.6,stam:-8,happy:-6});nextQueuedEvent('你暫時避開咗佢哋，但返學校上堂同考測依然要面對……')}},
+    {text:'🤐 忍氣吞聲死頂，當聽唔到（-12精神, -6意志）',effect:()=>{state.bullyProb=.55;state.hadBullyTolerate=true;modifyStats({stam:-12,will:-6,happy:-11});nextQueuedEvent('你選擇沉默忍讓，希望息事寧人，但個心依然好唔舒服。')}}
   ]},
   {id:'EVT_TEACHER_TARGET',prob:.32,condition:()=>state.daysLeft<=195&&!state.usedEvents.has('EVT_TEACHER_TARGET'),title:'😠 課堂針對：科任老師當眾冷言冷語',desc:()=>'某位嚴厲科任老師次次上堂都專登點你名答最難嘅題目，派卷時仲當眾潑冷水：「你呢啲底子，連入大學門檻都危危乎啦！」',choices:[
     {text:'🔥 化悲憤為力量，操爆嗰科用實力打臉（+1.6分, +6意志, -16精神）',effect:()=>{state.usedEvents.add('EVT_TEACHER_TARGET');modifyStats({score:1.6,will:6,stam:-16,happy:-4});nextQueuedEvent('你咬緊牙關狂操嗰科歷屆試題，誓要用成績令老師刮目相看！')}},
     {text:'📝 課後禮貌請教改進方向，嘗試打破偏見（+0.9分, +4意志, -8精神）',effect:()=>{state.usedEvents.add('EVT_TEACHER_TARGET');modifyStats({score:.9,will:4,stam:-8,happy:2});nextQueuedEvent('見你態度誠懇，老師語氣軟化並指點咗幾個答題關鍵。')}},
-    {text:'🧘 左耳入右耳出，專注自己整體 Best 5 策略（+5精神）',effect:()=>{state.usedEvents.add('EVT_TEACHER_TARGET');modifyStats({stam:5,happy:3});nextQueuedEvent('你深明一科代表唔到全部，無俾老師嘅負能量影響心情。')}},
-    {text:'😞 自我懷疑陷入低潮，上堂完全聽唔入耳（-0.4分, -12精神, -6意志）',effect:()=>{state.usedEvents.add('EVT_TEACHER_TARGET');modifyStats({score:-.4,stam:-12,will:-6,happy:-10});nextQueuedEvent('當眾被否定令你自信受挫，連續幾堂都提唔起勁溫習。')}}
+    {text:'🧘 左耳入右耳出，專注自己整體 Best 5 策略（-4精神）',effect:()=>{state.usedEvents.add('EVT_TEACHER_TARGET');modifyStats({stam:-4,happy:3});nextQueuedEvent('你深明一科代表唔到全部，無俾老師嘅負能量影響心情。')}},
   ]}
   ,{id:'EVT_SOCIAL_FOMO',prob:.35,condition:()=>state.daysLeft<=180&&!state.usedEvents.has('EVT_SOCIAL_FOMO'),title:'📱 深夜滑手機：Threads / IG「同屆卷王」焦慮',desc:()=>'夜晚碌手機見到隔離班學霸同 Threads 有人晒「今日做完 5 份 Past Paper 筆記」，留言區個個話自己已經溫完兩輪，令你突然好焦慮。',choices:[
     {text:'📵 暫時 Del App 專注自己溫書時間表（+0.9分, +5意志）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');modifyStats({score:.9,will:5,happy:4});nextQueuedEvent('關掉外界雜音之後，你重新跟住自己嘅步伐穩步前進！')}},
@@ -476,7 +475,7 @@ function startSetup(){
   sfxConfirm();state.tags.clear();state.tagLabels={};state.usedEvents.clear();state.milestonesDone.clear();state.eventQueue=[];
   state.daysLeft=300;state.lastAllowanceDay=300;state.pastPaperCount=0;state.tutorCount=0;state.jupasSubmitted=false;state.jupasChoices=[];
   state.eappApplied=false;state.eappProgram=null;state.goal=null;state.jupasA1Forced=false;state.playerPos={x:5,y:4};
-  state.summerChoice=null;state.hadMentalCrisis=false;state.hadBullyTolerate=false;state.hadPeerDistance=false;state.hadSocialFomo=false;state.hadSiblingCare=false;
+  state.summerChoice=null;state.hadMentalCrisis=false;state.hadBullyTolerate=false;state.bullyProb=null;state.hadPeerDistance=false;state.hadSocialFomo=false;state.hadSiblingCare=false;
   const econ=weightedRandomPick(FAMILY_POOLS.econ),style=weightedRandomPick(FAMILY_POOLS.style),env=weightedRandomPick(FAMILY_POOLS.env),dyn=weightedRandomPick(FAMILY_POOLS.dyn),load=weightedRandomPick(SUBJECT_LOADS);
   state.subjectLoad=load;
   const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart,env.descPart,dyn.descPart].filter(Boolean).join(' ');
@@ -539,7 +538,7 @@ function checkAndRunMilestones(msg){
     showEvent({title:'📌 主線任務【Study Leave 最後 60 日衝刺定調】',desc:()=>'中六 Last Day 結束，正式進入 Study Leave！距離 DSE 公開試只剩最後 60 日：',choices:[{text:'⚔️ 每日朝九晚十留守自修室最後衝刺（+2.4分, -18精神, -8健康）',effect:()=>{modifyStats({score:2.4,stam:-18,hp:-8,happy:-2});enterMap('你進入全速衝刺狀態，誓要喺最後 60 日追上目標分數！')}},{text:'🧘 保持規律作息＋操卷並重，確保考場最佳狀態（+1.5分, +10健康）',effect:()=>{modifyStats({score:1.5,hp:10,happy:5});enterMap('你穩住自己嘅身心節奏，唔讓自己喺開考前夕病倒。')}}]});
     return;
   }
-  const triggered=EVENT_DECK.filter(e=>e.condition()&&Math.random()<((e.id==='EVT_SCHOOL_BULLY'&&state.hadBullyTolerate?.40:e.prob)*0.35));
+  const triggered=EVENT_DECK.filter(e=>e.condition()&&Math.random()<((e.id==='EVT_SCHOOL_BULLY'&&state.bullyProb!==null?state.bullyProb:e.prob)*0.35));
   if(triggered.length){state.eventQueue.push(...triggered);nextQueuedEvent(msg)}
   else enterMap(msg);
 }
@@ -692,22 +691,22 @@ function finishExamResult(){
     else{luckMod=-3.0;luckNote='💀【撞正死亡之卷】今年試卷極度刁鑽，全港考生哀嚎！'}
   }
 
-  const finalScore=Math.min(35,Math.max(5,Number((state.score*condFactor*compFactor+luckMod).toFixed(1))));
+const finalScore=Math.min(35,Math.max(5,Math.round(state.score*condFactor*compFactor+luckMod)));
   state.score=finalScore;updateHUD();
   const compText=compPct>=100?'100%（全卷順利完成，無漏題！）':`${compPct}%（鐘聲響起未做完，按比例扣減分數）`;
 
   if(!isDse){
     modifyStats({stam:-10,happy:finalScore>=19?4:-2});
-    const req=state.goal?state.goal.reqScore:22,gap=(req-finalScore).toFixed(1);
+    const req=state.goal?state.goal.reqScore:22,gap=Math.round(req-finalScore);
     const comment=gap<=0?`🎉 恭喜！Mock 試成績已達 Band A1【${state.goal?state.goal.label:'目標'}】門檻（${req} 分）！`:`⚠️ 距離 Band A1 門檻（${req} 分）尚差 ${gap} 分，最後 120 日要兼顧操卷同健康！`;
     document.getElementById('event-title').innerText='📊 主線任務【全級校內 Mock 試成績單】';
-    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-total-box">Mock 試實得成績：Best 5 【${finalScore.toFixed(1)} 分】</div></div>\n${comment}`;
+    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-total-box">Mock 試實得成績：Best 5 【${finalScore} 分】</div></div>\n${comment}`;
     const box=document.getElementById('event-choices');box.innerHTML='';
-    addActionBtn(box,'▶ 收好 Mock 成績單，繼續備戰最後 120 日！',()=>enterMap(`Mock 試取得 ${finalScore.toFixed(1)} 分！距離 DSE 仲有 ${state.daysLeft} 日。`));
+    addActionBtn(box,'▶ 收好 Mock 成績單，繼續備戰最後 120 日！',()=>enterMap(`Mock 試取得 ${finalScore} 分！距離 DSE 仲有 ${state.daysLeft} 日。`));
     switchView('event-view');
   }else{
     document.getElementById('event-title').innerText='🔔 DSE 公開試結束：放榜成績通知書';
-    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-row"><span>🎲 考場運氣際遇：</span><b>${luckNote}</b></div><div class="exam-total-box">DSE 最終放榜成績：Best 5 【${finalScore.toFixed(1)} 分】</div></div>`;
+    document.getElementById('event-desc').innerHTML=`<div class="exam-sheet"><div class="exam-row"><span>📑 試卷完成度：</span><b>${compText}</b></div><div class="exam-row"><span>⚡❤️ 臨場狀態影響：</span><b>${condNote}</b></div><div class="exam-row"><span>🎲 考場運氣際遇：</span><b>${luckNote}</b></div><div class="exam-total-box">DSE 最終放榜成績：Best 5 【${finalScore} 分】</div></div>`;
     const box=document.getElementById('event-choices');box.innerHTML='';
     addActionBtn(box,'🎓 拎住 DSE 成績單，進入【階段五：放榜後部署】！',()=>startStage5Deployment(finalScore));
     switchView('event-view');
@@ -733,16 +732,16 @@ function interactBuilding(b){
     addActionBtn(a,`📖 在家溫書 (+${hs}分, -18精神${state.tags.has('ENV_CROWDED')?'｜⚠️太嘈':''})`,()=>executeTurn({score:hs,stam:-18,happy:state.tags.has('ENV_CROWDED')?-2:0,days:15},'你喺書檯溫習，完成咗一輪複習進度。'));
   }else if(b.id==='LIBRARY'){
     d.innerText=`來到【公共圖書館自修室】(已操卷 ${state.pastPaperCount} 次)。(消耗 15 日)`;
-    addActionBtn(a,'📝 專注操 Past Paper (+2.3分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.3,stam:-20,hp:-3,days:15},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
+    addActionBtn(a,'📝 專注操 Past Paper (+2.0分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.0,stam:-20,hp:-3,days:15},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
     addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:2,days:15},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
   }else if(b.id==='TUTOR'){
     d.innerText='來到【補習社】。(消耗 15 日)';
-    addActionBtn(a,'💎 報讀精讀班 (-$450, +2.9分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.9,stam:-15,days:15},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
+    addActionBtn(a,'💎 報讀精讀班 (-$450, +2.0分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.0,stam:-15,days:15},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
     addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15},'你拎咗份免費試題冊返去自己研究。'));
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
-    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$60, +2.0分, +5精神, -12健康)',()=>executeTurn({money:-60,score:2.0,stam:10,hp:-12,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
-    addActionBtn(a,'🍲 食營養正餐 (-$120, +16健康, +5精神)',()=>executeTurn({money:-120,hp:16,stam:10,happy:2,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<120);
+    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.5分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.5,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
+    addActionBtn(a,'🍲 食營養正餐 (-$80, +8健康, +5精神)',()=>executeTurn({money:-80,hp:8,stam:5,happy:2,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<80);
     addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
   }
   addActionBtn(a,'🔙 返回地圖',()=>enterMap('返到街頭，繼續規劃你嘅 300 日！'));
@@ -852,13 +851,13 @@ function finalizeEnding(code,prog){
   const extra=(state.tags.has('STATE_COLDWAR')?'\n⚠️【現實代價】雖然守住選擇，但與家人關係仍處於冷戰修復期。':'')+(state.tags.has('STYLE_NEGLECT')?'\n🌫️【孤身成長】整個 300 日屋企人始終不聞不問，呢張成績單完全係你孤軍作戰嘅見證。':'');
   const pn=prog?`【${prog.uni||prog.inst} ${prog.name}】`:'';
   const E={
-    KEEP_DREAM:{admScore:100,tier:'HIGH',title:'【無悔追夢者】True Ending',hDelta:12,summary:`你最終考獲 ${state.score.toFixed(1)} 分，成功入讀 Band A1 首選${pn}！你用實力證明咗自己，無向任何外界壓力低頭。${extra}`},
+    KEEP_DREAM:{admScore:100,tier:'HIGH',title:'【無悔追夢者】True Ending',hDelta:12,summary:`你最終考獲 ${Math.round(state.score)} 分，成功入讀 Band A1 首選${pn}！你用實力證明咗自己，無向任何外界壓力低頭。${extra}`},
     MIRACLE_WIN:{admScore:100,tier:'HIGH',title:'【逆轉奇蹟者】Miracle Ending',hDelta:14,summary:`雖然筆試分數差少少，但憑住作品集與堅持，你成功喺面試/派彩中奇蹟翻盤入讀${pn}！${extra}`},
     SMART_PIVOT:{admScore:85,tier:'HIGH',title:'【務實平衡家】Good Ending',hDelta:6,summary:`雖然與 Band A1 擦身而過，但憑住審慎排陣，你順利獲派${pn}，喺現實與理想之間搵到平衡點！${extra}`},
     EAPP_DEGREE_WIN:{admScore:85,tier:'HIGH',title:'【未雨綢繆・自資學位生】',hDelta:5,summary:`多得你中六時透過 E-APP 預先報讀並取得 Conditional Offer，放榜日順利入讀${pn}！${extra}`},
     EAPP_HD_WIN:{admScore:55,tier:'MID',title:'【有備無患・副學位先鋒】',hDelta:3,summary:`幸好你早前已透過 E-APP 鎖定${pn}學額，放榜日無需四處奔波 Walk-in，穩步準備兩年後駁上心儀大學！${extra}`},
     BAND_C_SAFE:{admScore:70,tier:'MID',title:'【安全網著陸者】',hDelta:2,summary:`幸好你喺 Band C 預留咗穩陣防線，最終成功獲派${pn}，穩穩陣陣踏入大學門檻！${extra}`},
-    HIGH_SCORE_PUPPET:{admScore:60,tier:'PUPPET',title:'【高分傀儡 / 妥協的優等生】',hDelta:-15,summary:`你考到 ${state.score.toFixed(1)} 分高分，卻喺屋企人層層施壓下被迫改讀咗穩定賺錢但毫無興趣嘅專科。你贏咗場考試，卻輸咗自己嘅選擇權。`},
+    HIGH_SCORE_PUPPET:{admScore:60,tier:'PUPPET',title:'【高分傀儡 / 妥協的優等生】',hDelta:-15,summary:`你考到 ${Math.round(state.score)} 分高分，卻喺屋企人層層施壓下被迫改讀咗穩定賺錢但毫無興趣嘅專科。你贏咗場考試，卻輸咗自己嘅選擇權。`},
     REALITY_COMPROMISE:{admScore:60,tier:'MID',title:'【向現實低頭的強者】',hDelta:-6,summary:'面對基層家庭嘅現實重擔，你主動選擇咗更快能養家嘅務實學科。呢個選擇無對錯，只係成長嘅重量。'},
     ASSO_FIGHTER:{admScore:50,tier:'LOW',title:'【不屈迂迴戰士】',hDelta:2,summary:`你拒絕向唔鍾意嘅水泡科妥協，果斷選擇副學士/高級文憑路線，準備用兩年時間再戰大學門檻！${extra}`},
     ONE_POINT_REGRET:{admScore:35,tier:'LOW',title:'【飲恨差一分的旅人】',hDelta:-12,summary:`放榜結果未如理想，你跌入咗原本無乜興趣嘅學科，喺迷茫中摸索大學新生活。${extra}`},
