@@ -952,19 +952,15 @@ const badgeLabel=state.mentalCrisisCount>1?'⚠️ 曾多次觸發身心爆煲 /
 function resetGame(){sfxSelect();document.getElementById('hud-bar').style.display='none';document.getElementById('tags-ribbon').style.display='none';switchView('title-view')}
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')movePlayer(0,-1);else if(e.key==='ArrowDown'||e.key==='s')movePlayer(0,1);else if(e.key==='ArrowLeft'||e.key==='a')movePlayer(-1,0);else if(e.key==='ArrowRight'||e.key==='d')movePlayer(1,0);else if(e.key==='Enter'||e.key===' ')handleBtnA()});
 
-const BASE_API = 'https://' + 'api.counterapi.dev' + '/v1/louielol05-runtodse/plays';
+const HIT_UP = 'https://' + 'counterapi.com' + '/api/louielol05-runtodse/visit/plays';
+const HIT_READ = HIT_UP + '?readOnly=true';
 
 async function loadPlayCount() {
   try {
-    const res = await fetch(BASE_API);
-    if (!res.ok) {
-      document.getElementById('play-counter').innerText = '🎮 累計已有 0 人次挑戰 300 日';
-      return;
-    }
+    const res = await fetch(HIT_READ + '&t=' + Date.now());
     const data = await res.json();
-    if (data && typeof data.count === 'number') {
-      document.getElementById('play-counter').innerText = `🎮 累計已有 ${data.count.toLocaleString()} 人次挑戰 300 日`;
-    }
+    const num = typeof data.value === 'number' ? data.value : (typeof data.count === 'number' ? data.count : 0);
+    document.getElementById('play-counter').innerText = `🎮 累計已有 ${num.toLocaleString()} 人次挑戰 300 日`;
   } catch (e) {
     document.getElementById('play-counter').innerText = '🎮 累計已有 0 人次挑戰 300 日';
   }
@@ -972,16 +968,16 @@ async function loadPlayCount() {
 
 async function addPlayCount() {
   try {
-    const res = await fetch(BASE_API + '/up');
+    const res = await fetch(HIT_UP + '?t=' + Date.now());
     const data = await res.json();
-    if (data && typeof data.count === 'number') {
-      document.getElementById('play-counter').innerText = `🎮 累計已有 ${data.count.toLocaleString()} 人次挑戰 300 日`;
+    const num = typeof data.value === 'number' ? data.value : (typeof data.count === 'number' ? data.count : null);
+    if (num !== null) {
+      document.getElementById('play-counter').innerText = `🎮 累計已有 ${num.toLocaleString()} 人次挑戰 300 日`;
     }
   } catch (e) {}
 }
 
 window.addEventListener('DOMContentLoaded', loadPlayCount);
-
 
 </script>
 </body>
