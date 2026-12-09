@@ -380,6 +380,15 @@ const EVENT_DECK=[
     {text:'📖 飲完湯趁精神好再衝多一小時溫習（+1.1分, +8健康, +4精神）',effect:()=>{state.usedEvents.add('EVT_SUPPORTIVE_SOUP');modifyStats({score:1.1,hp:8,stam:4,happy:5});nextQueuedEvent('飲完熱湯頭腦清醒晒，高效率完成一組練習！')}},
     {text:'🛌 飲完湯乖乖熄燈早啲瞓覺（+10健康, +18精神）',effect:()=>{state.usedEvents.add('EVT_SUPPORTIVE_SOUP');modifyStats({hp:10,stam:18,happy:6});nextQueuedEvent('你聽父母話早啲休息，第二朝精神飽滿！')}},
     {text:'💌 寫張心意卡多謝父母一直嘅體諒（+8意志, +8健康）',effect:()=>{state.usedEvents.add('EVT_SUPPORTIVE_SOUP');modifyStats({will:8,hp:8,happy:9});nextQueuedEvent('屋企人見到張卡好開心，家庭氛圍無比溫暖。')}}
+  ]},
+  {id:'EVT_PRAGMATIC_TALK',prob:.60,condition:()=>state.jupasSubmitted&&state.goal&&state.goal.category!=='PRESTIGE'&&state.goal.category!=='PRAGMATIC'&&state.daysLeft<=195&&state.daysLeft>=75&&state.tags.has('STYLE_PRAGMATIC')&&!state.usedEvents.has('EVT_PRAGMATIC_TALK'),title:'📊 客廳傾計：務實父母同你計「出路數」',desc:()=>`父母睇完你張 JUPAS 志願表，無發脾氣，只係平心靜氣拎出份《畢業生就業與起薪統計》擺喺檯面：「我哋唔會逼你讀神科，但【${state.goal.uni} ${state.goal.name}】競爭大、起薪點又唔高，你將來諗住點養活自己？」`,choices:[
+    {text:()=>`📂 拎出作品集／兼職儲蓄證明自己有規劃（說服率 ${calcParentPersuadeChance()}%）`,effect:()=>{state.usedEvents.add('EVT_PRAGMATIC_TALK');if(Math.random()*100<calcParentPersuadeChance()){addTag('TAG_FILIAL','❤️體恤家庭');modifyStats({will:6,happy:4});nextQueuedEvent('✅【說服成功】父母睇完你嘅準備同儲蓄後點頭認可：「見你真係有規劃又識為屋企著想，我哋放心支持你！」')}else{modifyStats({will:-10,stam:-6,happy:-6});nextQueuedEvent('❌【缺乏實據】你得個講字講唔出具體規劃，父母嘆氣：「我哋唔會改你志願，但大學生活費你自己要開始諗辦法。」')}}},
+    {text:'💼 承諾考完 DSE 即刻搵兼職幫補大學開支（+4意志, -10精神, -4快樂）',effect:()=>{state.usedEvents.add('EVT_PRAGMATIC_TALK');modifyStats({will:4,stam:-10,happy:-4});nextQueuedEvent('父母接受呢個務實承諾無再追問，但你背負起額外嘅經濟心理壓力。')}},
+    {text:'🛡️ 體諒父母擔憂，答應 Band B／C 放實用科保底（+0.4分, -3意志, +3快樂）',effect:()=>{state.usedEvents.add('EVT_PRAGMATIC_TALK');addTag('TAG_FILIAL','❤️體恤家庭');modifyStats({score:.4,will:-3,happy:3});nextQueuedEvent('你體恤屋企處境答應留好安全網，父母覺得你識諗好生性！')}},
+    {text:'😶 支吾以對：「到時先算啦，船到橋頭自然直」（-12意志, -8精神, -8快樂）',effect:()=>{state.usedEvents.add('EVT_PRAGMATIC_TALK');addTag('STATE_COLDWAR','❄️家庭冷戰');modifyStats({will:-12,stam:-8,happy:-8});nextQueuedEvent('父母覺得你對前途毫無打算大失所望，屋企飯檯氣氛瞬間跌至冰點……')}}
+  ]},
+  {id:'EVT_PRAGMATIC_PRAISE',prob:.55,condition:()=>state.jupasSubmitted&&state.goal&&state.goal.category==='PRAGMATIC'&&state.daysLeft<=195&&state.daysLeft>=75&&state.tags.has('STYLE_PRAGMATIC')&&!state.usedEvents.has('EVT_PRAGMATIC_PRAISE'),title:'👍 務實共識：父母欣賞你嘅選科眼光',desc:()=>`父母見到你 Band A1 填咗【${state.goal.uni} ${state.goal.name}】，難得露出滿意笑容：「呢科出路穩陣又實用，我哋好支持你！呢 $200 拎去買參考書或者食餐好嘅啦。」`,choices:[
+    {text:'🥰 多謝父母支持，收下獎勵專心衝刺（+$200, +4意志, +5快樂）',effect:()=>{state.usedEvents.add('EVT_PRAGMATIC_PRAISE');modifyStats({money:200,will:4,happy:5});nextQueuedEvent('得到屋企人嘅肯定同實質支持，你備戰更有動力！')}}
   ]}
 ];
 
