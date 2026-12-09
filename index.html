@@ -322,7 +322,7 @@ function calcParentPersuadeChance(){
 }
 
 const EVENT_DECK=[
-  {id:'EVT_JUPAS_CHECK',prob:.65,condition:()=>state.jupasSubmitted&&state.goal&&state.daysLeft<=195&&state.daysLeft>=75&&state.tags.has('STYLE_HELICOPTER')&&!state.usedEvents.has('EVT_JUPAS_CHECK'),title:'❗ 深夜突襲：直昇機家長查閱 JUPAS！',desc:()=>`遞交 JUPAS 後，父母突然要求登入你個 Account 檢查！見到你 Band A1 竟然填咗【${state.goal.uni} ${state.goal.name}】，父母當場黑面：「讀呢科出嚟點搵食？即刻同我改！」`,choices:[
+  {id:'EVT_JUPAS_CHECK',prob:.65,condition:()=>state.jupasSubmitted&&state.goal&&state.goal.category!=='PRESTIGE'&&state.goal.category!=='PRAGMATIC'&&state.daysLeft<=195&&state.daysLeft>=75&&state.tags.has('STYLE_HELICOPTER')&&!state.usedEvents.has('EVT_JUPAS_CHECK'),title:'❗ 深夜突襲：直昇機家長查閱 JUPAS！',desc:()=>`遞交 JUPAS 後，父母突然要求登入你個 Account 檢查！見到你 Band A1 竟然填咗【${state.goal.uni} ${state.goal.name}】，父母當場黑面：「讀呢科出嚟點搵食？即刻同我改！」`,choices:[
     {text:()=>`🔥 企硬爭取保留志願：「我自己人生我自己負責！」（說服率 ${calcParentPersuadeChance()}%）`,effect:()=>{state.usedEvents.add('EVT_JUPAS_CHECK');if(Math.random()*100<calcParentPersuadeChance()){addTag('STATE_COLDWAR','❄️家庭冷戰');modifyStats({will:8,happy:-4});nextQueuedEvent('✅【爭取成功】你嘅理據同底氣令父母無言以對，成功守住 Band A1！但屋企進入冷戰。')}else{state.jupasA1Forced=true;modifyStats({will:-30,happy:-14});nextQueuedEvent('❌【反對無效】父母以斷絕學費支援強硬施壓，你最終被迫喺螢幕前將 Band A1 改為穩定專科……')}}},
     {text:'📊 理性展示學科出路與就業數據爭取緩兵（需意志 ≥ 55%）',reqWill:55,effect:()=>{state.usedEvents.add('EVT_JUPAS_CHECK');modifyStats({will:4,stam:-8,happy:-2});nextQueuedEvent('父母睇完資料後暫時無再逼你改科，但依然密切監視你嘅成績。')}},
     {text:'🎭 陽奉陰違：當面改做神科，轉頭自己上網改返首選科',effect:()=>{state.usedEvents.add('EVT_JUPAS_CHECK');addTag('ACT_SECRET_JUPAS','🤫偷改JUPAS');modifyStats({will:-5,happy:-5});nextQueuedEvent('你暫時過咗骨，但放榜嗰日如果穿煲將迎來更大風暴……')}},
@@ -363,7 +363,7 @@ const EVENT_DECK=[
     {text:'🤝 約戰友去自修室互相打氣（+5精神, +3意志）',effect:()=>{state.usedEvents.add('EVT_NEGLECT_SILENCE');modifyStats({stam:5,will:3,happy:4});nextQueuedEvent('同路人嘅陪伴填補咗屋企冰冷嘅氣氛。')}},
     {text:'🌫️ 自我封閉喺房打機逃避現實（-12精神, -6健康）',effect:()=>{state.usedEvents.add('EVT_NEGLECT_SILENCE');modifyStats({stam:-12,hp:-6,happy:-10});nextQueuedEvent('你躲喺虛擬世界入面逃避，結果越玩越空虛。')}}
   ]},
-  {id:'EVT_LEGACY_DINNER',prob:.55,condition:()=>state.jupasSubmitted&&state.goal&&state.daysLeft<=190&&state.tags.has('STYLE_LEGACY')&&!state.usedEvents.has('EVT_LEGACY_DINNER'),title:'🏛️ 家族飯局：世叔伯嘅「順便關照」',desc:()=>`家族飯局上，做醫生嘅世叔伯笑住講：「聽你阿爸講你今年考 DSE，我已經同醫學院嗰邊打咗招呼，到時實關照你！」全檯親戚望住你。`,choices:[
+  {id:'EVT_LEGACY_DINNER',prob:.55,condition:()=>state.jupasSubmitted&&state.goal&&state.goal.category!=='PRESTIGE'&&state.daysLeft<=190&&state.tags.has('STYLE_LEGACY')&&!state.usedEvents.has('EVT_LEGACY_DINNER'),title:'🏛️ 家族飯局：世叔伯嘅「順便關照」',desc:()=>`家族飯局上，做醫生嘅世叔伯笑住講：「聽你阿爸講你今年考 DSE，我已經同醫學院嗰邊打咗招呼，到時實關照你！」全檯親戚望住你。`,choices:[
     {text:()=>`🗣️ 當眾禮貌澄清：「多謝世叔伯，但我 A1 報咗${state.goal?state.goal.label:'心儀學科'}。」（+8意志, -10精神）`,effect:()=>{state.usedEvents.add('EVT_LEGACY_DINNER');addTag('STATE_COLDWAR','❄️家族壓力');modifyStats({will:8,stam:-10,happy:-3});nextQueuedEvent('全場靜咗三秒，父母面色好難看，但你講出咗心底話。')}},
     {text:'💬 私下同父母坦誠溝通希望尊重自己選擇（+4意志, -8精神）',effect:()=>{state.usedEvents.add('EVT_LEGACY_DINNER');modifyStats({will:4,stam:-8,happy:-2});nextQueuedEvent('雖然父母仲係好在意親戚眼光，但至少聽入咗你嘅想法。')}},
     {text:'🤐 含糊微笑帶過，唔敢當場落父母面（-15意志, -10精神）',effect:()=>{state.usedEvents.add('EVT_LEGACY_DINNER');modifyStats({will:-15,stam:-10,happy:-7});nextQueuedEvent('你吞返句說話落肚，家族期望嘅無形重擔令你更壓抑。')}},
@@ -528,7 +528,13 @@ function checkAndRunMilestones(msg){
         }},
         {text:'😊 得體應酬講好聽說話：「多謝關心，會努力衝刺！」（+$500利是, -14精神）',effect:()=>{modifyStats({money:500,stam:-14,happy:-2});nextQueuedEvent('親戚聽到好順耳，個個派大封利是俾你（+$500），但陪笑應酬成日好攰。')}},
         {text:'🧧 逗完利是即閃：禮貌拜個年即趕去溫書／補習（+$250利是, +0.7分, -6精神）',effect:()=>{modifyStats({money:250,score:.7,stam:-6,happy:1});nextQueuedEvent('你完美掌握逗利是即閃技巧，既袋穩 $250 利是又保住溫書時間！')}},
-        {text:'🗣️ 坦白講出自己真正志願（+$100利是, -12精神, -2意志）',effect:()=>{modifyStats({money:100,stam:-12,will:-2,happy:-10});nextQueuedEvent('親戚聽到唔係神科當場皺眉說教「讀呢啲乞食咩！」，令你承受額外壓力。')}}
+        {text:'🗣️ 坦白講出自己真正志願（+$100利是, -12精神, -2意志）',effect:()=>{
+          modifyStats({money:100,stam:-12,will:-2,happy:-10});
+          const isMed=state.goal&&(state.goal.id==='HKU_MBBS'||state.goal.id==='CUHK_MBCHB');
+          const isPrestige=state.goal&&state.goal.category==='PRESTIGE';
+          const quote=isMed?'讀醫科競爭咁大，你夠唔夠分入㗎？唔好眼高手低喎！':(isPrestige?'讀神科競爭咁大，你夠唔夠分入㗎？唔好眼高手低喎！':'讀呢啲乞食咩！');
+          nextQueuedEvent(`親戚聽到當場皺眉說教「${quote}」，令你承受額外壓力。`);
+        }}
       ]
     });
     return;
@@ -912,7 +918,7 @@ const badgeLabel=state.mentalCrisisCount>1?'⚠️ 曾多次觸發身心爆煲 /
   if(state.hadSocialFomo)pool.push({sev:72,txt:'香港青年協會調查顯示，<b>約 42% 香港青少年</b>在社交媒體看到同齡人動態後會產生<b>比較與焦慮感</b>——每個人都有自己的溫書節奏，唔需要用別人的時間表懲罰自己。'});
   if(state.tags.has('STYLE_NEGLECT')&&!state.tags.has('STATE_MENTOR'))pool.push({sev:70,txt:'學友社 2026 年調查顯示，<b>高達 83.5% 考生甚少尋求輔導機構協助</b>、<b>72.7% 甚少向老師傾訴</b>（經常找輔導機構及老師的<b>僅佔 1.8% 及 3.4%</b>）——遇到壓力時搵人傾訴其實並唔軟弱。'});
   if(r.tier==='LOW'||r.tier==='MID')pool.push({sev:68,txt:'2026 年 JUPAS 聯招處數據顯示，全港<b>僅約 34.3% 申請人獲派八大及都大等資助課程</b>（<b>逾七成未能直入心儀 Band A</b>），但浸大國際學院 2025 年<b>副學士升學率高達 91.5%</b>（全港每年亦有 <b>5,000 個資助銜接學額</b>），條條大路皆可通往理想。'});
-  if(state.hadMentalCrisis||h<55)pool.push({sev:65,txt:'學友社 2026 年調查及衞生署 2026 年報告指出，<b>自我期望（7.5 分）已成最大壓力源</b>，同時<b>逾 70% 中學生每天睡眠不足 8 小時</b>、小童群益會調查亦指 <b>15 至 17 歲高中生快樂評分跌至 6.61 分（全組最低）</b>，記得保重身體。'});
+  if(state.mentalCrisisCount>0||h<55)pool.push({sev:65,txt:'學友社 2026 年調查及衞生署 2026 年報告指出，<b>自我期望（7.5 分）已成最大壓力源</b>，同時<b>逾 70% 中學生每天睡眠不足 8 小時</b>、小童群益會調查亦指 <b>15 至 17 歲高中生快樂評分跌至 6.61 分（全組最低）</b>，記得保重身體。'});
 
   pool.sort((a,b)=>b.sev-a.sev);
   const topMatches=pool.slice(0,3).map(i=>`• ${i.txt}`);
