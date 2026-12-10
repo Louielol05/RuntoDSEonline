@@ -959,11 +959,16 @@ function finalizeEnding(code,prog){
   const h=Math.min(100,Math.max(0,Math.round(baseHappy*bodyMult*willMult*crisisMult)));
 
   const totalBalance=(r.admScore*0.45)+(h*0.55);
-  let finalRank='D RANK';
-  if(totalBalance>=90&&state.mentalCrisisCount===0)finalRank='S RANK';
-  else if(totalBalance>=80)finalRank='A RANK';
-  else if(totalBalance>=70)finalRank='B RANK';
-  else if(totalBalance>=50)finalRank='C RANK';
+  let rankGrade='D';
+  if(totalBalance>=90&&state.mentalCrisisCount===0)rankGrade='S';
+  else if(totalBalance>=80)rankGrade='A';
+  else if(totalBalance>=70)rankGrade='B';
+  else if(totalBalance>=50)rankGrade='C';
+
+  const finalDseScore=Math.round(state.score);
+  const starSuffix=finalDseScore>=31?'**':(finalDseScore>=26?'*':'');
+  const finalRank=`${rankGrade}${starSuffix} RANK`;
+
 
   let tierText='🌤️ 有笑有淚',tierBg='#2563eb';
   if(h>=72){tierText='✨ 內心豐盈';tierBg='#16a34a'}
@@ -980,11 +985,17 @@ const badgeLabel=state.mentalCrisisCount>1?'⚠️ 曾多次觸發身心爆煲 /
   const causeLine=causes.length?`🔍 狀態拆解：${causes.join('；')}。`:'🔍 狀態拆解：你喺操卷與休息之間守住咗自己嘅節奏，亦無向外界眼光低頭。';
 
   let coreMsg='';
-  if(r.tier==='HIGH'&&h>=70)coreMsg='🏆【真正的圓滿】你唔單止去到想去嘅地方，仲完整帶住健康與初心抵達終點——追夢唔一定要用燃燒生命去換。';
-  else if(r.tier==='HIGH'&&h<50)coreMsg='🥀【傷痕累累的勝利者】恭喜攞到理想入場券，但 DSE 唔應該係一場「用健康與快樂換分數」嘅交易，入大學後請先好好療傷。';
-  else if(r.tier==='PUPPET')coreMsg='🎭【黃金籠裡的優等生】成績單滿足咗所有人期待，唯獨漏低咗你自己；將來有機會，記得為真正鍾意嘅事物留返一個角落。';
-  else if((r.tier==='LOW'||r.tier==='MID')&&h>=55)coreMsg='🌤️【無愧於心的追風者】今次分數或未直達首選大門，但你無喺壓力下崩潰；一次公開試定義唔到你嘅價值，保持韌性繼續前行！';
-  else coreMsg='🌱【走過風雨的考生】呢 300 日嘅壓力與掙扎已經過去，無論結果如何，撐到呢一步嘅你已經好叻，放榜後請先好好擁抱自己。';
+  if(r.tier==='HIGH'&&h>=70)coreMsg='🏆【真正嘅圓滿】你唔單止去到想去嘅地方，仲完整帶住健康同初心抵達終點——追夢唔一定要用燃燒生命去換。';
+  else if(r.tier==='HIGH'&&h<50)coreMsg='🥀【傷痕累累嘅勝利者】恭喜攞到理想入場券，但 DSE 唔應該係一場「用健康同快樂換分數」嘅交易，入大學後請先好好療傷。';
+  else if(r.tier==='PUPPET')coreMsg='🎭【黃金籠入面嘅優等生】成績單滿足晒所有人期待，唯獨漏低咗你自己；將來有機會，記得為真正鍾意嘅事物留返一個角落。';
+  else if((r.tier==='LOW'||r.tier==='MID')&&h>=55)coreMsg='🌤️【無愧於心嘅追風者】今次分數或者未直達首選大門，但你無喺壓力下崩潰；一次公開試定義唔到你嘅價值，保持韌性繼續前行！';
+  else coreMsg='🌱【走過風雨嘅考生】呢 300 日嘅壓力同掙扎已經過去，無論結果點樣，撐到呢一步嘅你已經好叻，放榜後請先好好擁抱自己。';
+
+  let starMsg='';
+  if(starSuffix&&rankGrade==='D')starMsg='\n🥀【燃盡生命嘅星徽】你硬生生用健康、快樂同自主權換返嚟呢粒高分星徽，代價卻係幾乎完全毀掉自己。';
+  else if(starSuffix&&rankGrade==='C')starMsg='\n🌟【星徽背後嘅代價】你用實力摘下咗高分星徽，卻換嚟 300 日嘅疲憊同妥協——贏咗分數，但差啲唔記得好好照顧自己。';
+  else if(starSuffix&&rankGrade==='B')starMsg='\n✨【帶傷摘星者】你憑實力摘下高分星徽，雖然備戰過程消耗咗唔少心力令平衡度微跌，但總算順利跨過終點線，記得好好叉電！';
+  else if(starSuffix==='**'&&(rankGrade==='S'||rankGrade==='A'))starMsg='\n👑【雙星傳說】喺無數操卷同壓力之中，你既摘下咗頂尖高分雙星，又完整守住咗身心同初心，寫下咗最無悔嘅 300 日！';
 
   const fixedLine='學友社 2026 年調查顯示，<b>DSE 考生平均壓力達 7.1/10 分</b>，<b>自我期望（7.5 分）成最大壓力源</b>；<b>逾 80% 考生身心疲累</b>、<b>僅 30.2% 睡眠充足</b>，且 <b>83.5% 甚少求助</b>——無論結果如何，請記得適時休息與傾訴。';
 
@@ -1009,7 +1020,7 @@ const badgeLabel=state.mentalCrisisCount>1?'⚠️ 曾多次觸發身心爆煲 /
   document.getElementById('end-summary').innerText=r.summary;
   document.getElementById('end-happy-val').innerText=`${h}%`;
   const tierEl=document.getElementById('end-happy-tier');tierEl.innerText=tierText;tierEl.style.background=tierBg;
-  document.getElementById('end-happy-desc').innerText=`${coreMsg}\n${causeLine}`;
+  document.getElementById('end-happy-desc').innerText=`${coreMsg}${starMsg}\n${causeLine}`;
   document.getElementById('end-reality-fixed').innerHTML=fixedLine;
   document.getElementById('end-reality-match').innerHTML=topMatches.join('<br><br>');
   switchView('ending-view');
