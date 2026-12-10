@@ -146,7 +146,7 @@ body{display:block;padding:8px 0}
           <div class="map-building-spot" style="bottom:5px;right:9%" onclick="clickBuildingSpot('TUTOR')"><canvas id="bldg-canvas-TUTOR" class="bldg-canvas" width="40" height="27"></canvas><span class="bldg-sign">補習社</span></div>
           <canvas id="map-player-sprite" width="14" height="18" style="left:47%;top:42%"></canvas>
         </div>
-        <div class="pkmn-box" id="map-dialog" style="min-height:50px;font-size:11.5px;line-height:1.35">中五暑假開始！距離 DSE 仲有 300 日。</div>
+<div class="pkmn-box" id="map-dialog" style="flex:1;min-height:0;overflow-y:auto;font-size:11.5px;line-height:1.35">中五暑假開始！距離 DSE 仲有 300 日。</div>
         <div id="map-quick-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>
       </div>
 
@@ -601,8 +601,8 @@ function checkAndRunMilestones(msg){
         }},
         {text:'😊 得體應酬講好聽說話：「多謝關心，會努力衝刺！」（+$500利是, -14精神）',effect:()=>{modifyStats({money:500,stam:-14,happy:-2});nextQueuedEvent('親戚聽到好順耳，個個派大封利是俾你（+$500），但陪笑應酬成日好攰。')}},
         {text:'🧧 逗完利是即閃：禮貌拜個年即趕去溫書／補習（+$250利是, +0.7分, -6精神）',effect:()=>{modifyStats({money:250,score:.7,stam:-6,happy:1});nextQueuedEvent('你完美掌握逗利是即閃技巧，既袋穩 $250 利是又保住溫書時間！')}},
-        {text:'🗣️ 坦白講出自己真正志願（+$100利是, -12精神, -2意志）',effect:()=>{
-          modifyStats({money:100,stam:-12,will:-2,happy:-10});
+        {text:'🗣️ 坦白講出自己真正志願（+$100利是, -12精神, +4意志）',effect:()=>{
+          modifyStats({money:100,stam:-12,will:4,happy:-10});
           const isMed=state.goal&&(state.goal.id==='HKU_MBBS'||state.goal.id==='CUHK_MBCHB');
           const isPrestige=state.goal&&state.goal.category==='PRESTIGE';
           const quote=isMed?'讀醫科競爭咁大，你夠唔夠分入㗎？唔好眼高手低喎！':(isPrestige?'讀神科競爭咁大，你夠唔夠分入㗎？唔好眼高手低喎！':'讀呢啲乞食咩！');
