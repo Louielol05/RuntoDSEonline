@@ -549,7 +549,9 @@ addPlayCount();
   state.daysLeft=300;state.lastAllowanceDay=300;state.pastPaperCount=0;state.tutorCount=0;state.jupasSubmitted=false;state.jupasChoices=[];
   state.eappApplied=false;state.eappProgram=null;state.goal=null;state.jupasA1Forced=false;state.playerPos={x:5,y:4};
   state.summerChoice=null;state.hadMentalCrisis=false;state.hadBullyTolerate=false;state.bullyProb=null;state.hadPeerDistance=false;state.hadSocialFomo=false;state.hadSiblingCare=false;
-  const econ=weightedRandomPick(FAMILY_POOLS.econ),style=weightedRandomPick(FAMILY_POOLS.style),env=weightedRandomPick(FAMILY_POOLS.env),dyn=weightedRandomPick(FAMILY_POOLS.dyn),load=weightedRandomPick(SUBJECT_LOADS);
+  const econ=weightedRandomPick(FAMILY_POOLS.econ),style=weightedRandomPick(FAMILY_POOLS.style),dyn=weightedRandomPick(FAMILY_POOLS.dyn),load=weightedRandomPick(SUBJECT_LOADS);
+  const envWeights=econ.tag==='ECON_POOR'?[60,35,5]:(econ.tag==='ECON_RICH'?[0,25,75]:[10,65,25]);
+  const env=weightedRandomPick(FAMILY_POOLS.env.map((e,i)=>({...e,weight:envWeights[i]})));
   state.subjectLoad=load;
   const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart,env.descPart,dyn.descPart].filter(Boolean).join(' ');
   state.family={econ,style,env,dyn,archetype:{badge:style.badge,title,narrative}};
@@ -987,6 +989,7 @@ const badgeLabel=state.mentalCrisisCount>1?'⚠️ 曾多次觸發身心爆煲 /
   const fixedLine='學友社 2026 年調查顯示，<b>DSE 考生平均壓力達 7.1/10 分</b>，<b>自我期望（7.5 分）成最大壓力源</b>；<b>逾 80% 考生身心疲累</b>、<b>僅 30.2% 睡眠充足</b>，且 <b>83.5% 甚少求助</b>——無論結果如何，請記得適時休息與傾訴。';
 
   const pool=[];
+  if(state.tags.has('ENV_CROWDED'))pool.push({sev:78,txt:'生活易（ESDlife）及香港都會大學研究顯示，全港<b>約 34% 學生沒有獨立睡房或書房</b>（基層狹窄單位學童更有 <b>39.1% 缺乏學習空間</b>、<b>42% 受嚴重擠迫困擾</b>），在嘈吵環境下堅持溫習已非常不容易。'});
   if(state.hadBullyTolerate)pool.push({sev:95,txt:'OECD《學生能力國際評估計劃》（PISA）香港報告顯示，<b>約 22% 香港中學生曾遭受校園欺凌</b>，且 <b>逾六成初時選擇啞忍</b>——遇到欺凌時尋求師長與社工協助並唔軟弱。'});
   if(r.tier==='PUPPET'||state.tags.has('STYLE_HELICOPTER')||state.tags.has('STYLE_LEGACY'))pool.push({sev:88,txt:'學友社調查指出，<b>近 45% 考生承受來自家長的壓力</b>（當中<b>約 30% 屬負面壓力</b>），在家人期望與自我選擇之間尋找出口是許多人的共同課題。'});
   if(state.tags.has('ECON_POOR')||code==='REALITY_COMPROMISE')pool.push({sev:84,txt:'青年新世界調查顯示，<b>逾 32.6% 基層 DSE 考生</b>（低收入家庭更<b>近 60%</b>）直言<b>升學出路受家庭經濟條件限制</b>，能靠自己走到這一步已非常不容易。'});
