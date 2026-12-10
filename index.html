@@ -25,7 +25,6 @@ body{display:block;padding:8px 0}
 .day-badge{background:#ef4444;color:#fff;padding:2px 5px;border-radius:4px;font-family:'Press Start 2P',monospace;font-size:9.5px;white-space:nowrap;flex-shrink:0}
 .phase-badge{background:#3b82f6;color:#fff;padding:2px 5px;border-radius:4px;font-size:10.5px;white-space:nowrap;flex-shrink:0}
 #hud-goal{font-size:10px;color:#facc15;text-align:right;line-height:1.25;white-space:nowrap}
-#hud-goal{font-size:10px;color:#facc15;text-align:right;line-height:1.25;white-space:nowrap}
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#1e293b;padding:4px;border-radius:4px}
 .stat-item{display:flex;flex-direction:column;align-items:center;font-size:10px}
 .stat-val{font-weight:900;font-size:12px}
@@ -547,8 +546,8 @@ function startSetup(){
 addPlayCount();
   sfxConfirm();state.tags.clear();state.tagLabels={};state.usedEvents.clear();state.milestonesDone.clear();state.eventQueue=[];
   state.daysLeft=300;state.lastAllowanceDay=300;state.pastPaperCount=0;state.tutorCount=0;state.jupasSubmitted=false;state.jupasChoices=[];
-  state.eappApplied=false;state.eappProgram=null;state.goal=null;state.jupasA1Forced=false;state.playerPos={x:5,y:4};
-  state.summerChoice=null;state.hadMentalCrisis=false;state.hadBullyTolerate=false;state.bullyProb=null;state.hadPeerDistance=false;state.hadSocialFomo=false;state.hadSiblingCare=false;
+  state.eappApplied=false;state.eappProgram=null;state.goal=null;state.jupasA1Forced=false;state.playerPos={x:5,y:4};state.stepCount=0;state.battleContext=null;
+  state.summerChoice=null;state.mentalCrisisCount=0;state.hadBullyTolerate=false;state.bullyProb=null;state.hadPeerDistance=false;state.hadSocialFomo=false;state.hadSiblingCare=false;
   const econ=weightedRandomPick(FAMILY_POOLS.econ),style=weightedRandomPick(FAMILY_POOLS.style),dyn=weightedRandomPick(FAMILY_POOLS.dyn),load=weightedRandomPick(SUBJECT_LOADS);
   const envWeights=econ.tag==='ECON_POOR'?[60,35,5]:(econ.tag==='ECON_RICH'?[0,25,75]:[10,65,25]);
   const env=weightedRandomPick(FAMILY_POOLS.env.map((e,i)=>({...e,weight:envWeights[i]})));
@@ -821,7 +820,7 @@ function interactBuilding(b){
     addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15,isStudy:true},'你拎咗份免費試題冊返去自己研究。'));
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
-    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.25分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.25,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
+    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.25分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.25,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<40);
     addActionBtn(a,'🍲 食營養正餐 (-$80, +8健康, +5精神)',()=>executeTurn({money:-80,hp:8,stam:5,happy:2,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<80);
     addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
   }
