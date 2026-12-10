@@ -511,9 +511,6 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0,isStudy=
   updateHUD();
   return notes.length?`\n📊 ${notes.join('｜')}`:'';
 }
-  updateHUD();
-}
-
 
 function checkMonthlyAllowance(){
   let note='';
@@ -823,10 +820,6 @@ function interactBuilding(b){
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
     addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.25分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.25,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
-    addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15,isStudy:true},'你拎咗份免費試題冊返去自己研究。'));
-  }else if(b.id==='SHOP'){
-    d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
-    addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.5分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.5,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
     addActionBtn(a,'🍲 食營養正餐 (-$80, +8健康, +5精神)',()=>executeTurn({money:-80,hp:8,stam:5,happy:2,days:15},'食返餐熱辣辣有營養嘅正餐，身體舒服唔少。'),state.money<80);
     addActionBtn(a,'🍔 打兼職賺取學費 (+$550, -20精神, -4健康)',()=>{addTag('ACT_PARTTIME','💼兼職儲錢');if(state.money+550>=1200)addTag('ACT_SELF_FUNDED','💰經濟獨立底氣');executeTurn({money:550,stam:-20,hp:-4,days:15},'銀包多咗靠自己賺返嚟嘅錢，底氣大增！')});
   }
