@@ -354,8 +354,7 @@ const EVENT_DECK=[
   ,{id:'EVT_SOCIAL_FOMO',prob:.35,condition:()=>state.daysLeft<=180&&!state.usedEvents.has('EVT_SOCIAL_FOMO'),title:'📱 深夜滑手機：Threads / IG「同屆卷王」焦慮',desc:()=>'夜晚碌手機見到隔離班學霸同 Threads 有人晒「今日做完 5 份 Past Paper 筆記」，留言區個個話自己已經溫完兩輪，令你突然好焦慮。',choices:[
     {text:'📵 暫時 Del App 專注自己溫書時間表（+0.9分, +5意志）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');modifyStats({score:.9,will:5,happy:4});nextQueuedEvent('關掉外界雜音之後，你重新跟住自己嘅步伐穩步前進！')}},
     {text:'🛌 保持平常心，準時熄燈瞓覺養足精神（+12精神, +8健康）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');modifyStats({stam:12,hp:8,happy:4});nextQueuedEvent('你深明瞓得好先至吸收到，安心瞓咗個好覺。')}},
-    {text:'⚡ 焦慮跟風開夜車補操一份 Past Paper（+1.2分, -16精神, -6健康）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');state.hadSocialFomo=true;modifyStats({score:1.2,stam:-16,hp:-6,happy:-4});nextQueuedEvent('你勉強捱夜操完一份卷，但第二朝起身精神嚴重透支。')}},
-    {text:'😰 越碌越驚陷入嚴重自我懷疑，失眠到天光（-16精神, -8健康, -5意志）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');state.hadSocialFomo=true;modifyStats({stam:-16,hp:-8,will:-5,happy:-10});nextQueuedEvent('比較焦慮令你成晚輾轉反側，精神同健康雙雙下跌。')}}
+    {text:'⚡ 跟風開夜車補操一份 Past Paper（+1.2分, -16精神, -6健康）',effect:()=>{state.usedEvents.add('EVT_SOCIAL_FOMO');state.hadSocialFomo=true;modifyStats({score:1.2,stam:-16,hp:-6,happy:-4});nextQueuedEvent('你勉強捱夜操完一份卷，但第二朝起身精神嚴重透支。')}},
   ]},
   {id:'EVT_NEGLECT_SILENCE',prob:.55,condition:()=>state.daysLeft<=170&&state.tags.has('STYLE_NEGLECT')&&!state.usedEvents.has('EVT_NEGLECT_SILENCE'),title:'🚪 客廳嘅沉默：無人過問嘅成績表',desc:()=>'派發校內評估與 JUPAS 確認信當晚，父母返到屋企只係掃咗一眼就各自入房睇電話，由頭到尾無問過一句你報咗咩科、辛唔辛苦。',choices:[
     {text:'🥀 感到失落，但明白只能靠自己為前途負責（+6意志, -10精神）',effect:()=>{state.usedEvents.add('EVT_NEGLECT_SILENCE');addTag('TAG_SELF_RELIANT','🧭孤身前行');modifyStats({will:6,stam:-10,happy:-6});nextQueuedEvent('無人干預代表絕對自由，亦代表無人兜底。')}},
