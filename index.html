@@ -414,7 +414,7 @@ function addTag(t,l){state.tags.add(t);state.tagLabels[t]=l;renderTags()}
 function removeTag(t){state.tags.delete(t);delete state.tagLabels[t];renderTags()}
 function renderTags(){const r=document.getElementById('tags-ribbon');r.innerHTML='';const h=['ECON_POOR','ECON_MIDDLE','ECON_RICH','STYLE_HELICOPTER','STYLE_LEGACY','STYLE_PRAGMATIC','STYLE_SUPPORTIVE','STYLE_NEGLECT','ENV_CROWDED','ENV_NORMAL','ENV_SPACIOUS','DYN_SIBLING','DYN_SINGLE','DYN_HARMONY'];state.tags.forEach(t=>{if(h.includes(t))return;const s=document.createElement('span');s.className='tag-chip '+(t==='FAMILY_ARCHETYPE'?'bg-tag':(t.startsWith('ACT_')||t.startsWith('GOAL_')||t.startsWith('TAG_')?'act-tag':'state-tag'));s.innerText=state.tagLabels[t]||t;r.appendChild(s)})}
 
-function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
+function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0,isStudy=false}){
   if(score>0){
     if(state.stamina>=75&&state.health>=75)score*=1.35;
     else if(state.stamina<25||state.health<25)score*=.40;
@@ -422,7 +422,23 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
     else score*=.95;
     if(state.tags.has('ENV_SPACIOUS'))score*=1.08;
   }
-  if(stam<0&&state.health>=80)stam*=.85;
+  if(stam<0){
+    let stamDrainMult=1.0;
+    if(state.health<35)stamDrainMult+=0.30;
+    else if(state.health<45)stamDrainMult+=0.15;
+    if(isStudy){
+      if(state.willpower<35)stamDrainMult+=0.30;
+      else if(state.willpower<50)stamDrainMult+=0.15;
+    }
+    stam*=stamDrainMult;
+  }
+  if(stam>0){
+    if(state.health<25)stam*=0.50;
+    else if(state.health<35)stam*=0.70;
+  }
+  if(hp>0&&state.stamina<45){
+    hp*=0.75;
+  }
   if(will<0){if(state.health<35)will*=1.35;if(state.tags.has('ACT_SELF_FUNDED')||state.tags.has('ACT_PARTTIME'))will*=.75}
   state.score=Math.min(35,Math.max(5,Number((state.score+score).toFixed(1))));
   state.willpower=Math.min(100,Math.max(0,Math.round(state.willpower+will)));
@@ -446,9 +462,23 @@ function modifyStats({score=0,will=0,stam=0,hp=0,money=0,happy=0,days=0}){
   if(state.stamina>=75&&state.health>=75&&state.happiness<88)hd+=1;
   if(state.goal&&state.score>=state.goal.reqScore&&state.happiness<92)hd+=1;
   state.happiness=Math.min(110,Math.max(15,Number((state.happiness+hd).toFixed(1))));
-  if(days>0){state.daysLeft=Math.max(0,state.daysLeft-days);if(state.stamina<25){state.health=Math.max(5,state.health-Math.ceil(days*.6));addTag('STATE_BURNOUT','⚠️腦閉塞')}else removeTag('STATE_BURNOUT')}
+  if(days>0){
+    state.daysLeft=Math.max(0,state.daysLeft-days);
+    if(state.stamina<30){
+      state.willpower=Math.max(0,state.willpower-Math.ceil(days*0.15));
+    }
+    if(state.health<30){
+      state.stamina=Math.max(0,roundHalfOrInt(state.stamina-Math.ceil(days*0.2)));
+    }
+    if(state.stamina<25){
+      state.health=Math.max(5,roundHalfOrInt(state.health-Math.ceil(days*0.6)));
+      addTag('STATE_BURNOUT','⚠️腦閉塞');
+    }else removeTag('STATE_BURNOUT');
+    updateHUD();
+  }
   updateHUD();
 }
+
 
 function checkMonthlyAllowance(){
   let note='';
@@ -746,15 +776,15 @@ function interactBuilding(b){
     const restNote=state.mentalCrisisCount>0?'｜⚠️爆煲後恢復減半':'';
     addActionBtn(a,`🛌 準時瞓覺休息 (+${rStam}精神, +${rHp}健康${restNote})`,()=>executeTurn({stam:rStam,hp:rHp,happy:2,days:15},state.mentalCrisisCount>0?'由於之前曾經身心透支，瞓覺恢復效率大不如前……':'你好好瞓咗幾晚好覺，精神同免疫力穩步回升。'));
     const hs=state.tags.has('ENV_CROWDED')?.55:1.05;
-    addActionBtn(a,`📖 在家溫書 (+${hs}分, -18精神${state.tags.has('ENV_CROWDED')?'｜⚠️太嘈':''})`,()=>executeTurn({score:hs,stam:-18,happy:state.tags.has('ENV_CROWDED')?-2:0,days:15},'你喺書檯溫習，完成咗一輪複習進度。'));
+    addActionBtn(a,`📖 在家溫書 (+${hs}分, -18精神${state.tags.has('ENV_CROWDED')?'｜⚠️太嘈':''})`,()=>executeTurn({score:hs,stam:-18,happy:state.tags.has('ENV_CROWDED')?-2:0,days:15,isStudy:true},'你喺書檯溫習，完成咗一輪複習進度。'));
   }else if(b.id==='LIBRARY'){
     d.innerText=`來到【公共圖書館自修室】(已操卷 ${state.pastPaperCount} 次)。(消耗 15 日)`;
-    addActionBtn(a,'📝 專注操 Past Paper (+2.0分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.0,stam:-20,hp:-3,days:15},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
-    addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:2,days:15},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
+    addActionBtn(a,'📝 專注操 Past Paper (+2.0分, -20精神, -3健康)',()=>{state.pastPaperCount++;executeTurn({score:2.0,stam:-20,hp:-3,days:15,isStudy:true},'你連續操咗幾份歷屆試題，考場拆題手感大增！')});
+    addActionBtn(a,'🎨 整理夢想作品集/課外閱讀 (+5意志, -12精神)',()=>{addTag('ACT_PORTFOLIO','📂夢想作品集');executeTurn({will:5,stam:-12,happy:2,days:15,isStudy:true},'你抽時間打磨自己真正熱愛嘅領域，內心好踏實！')});
   }else if(b.id==='TUTOR'){
     d.innerText='來到【補習社】。(消耗 15 日)';
-    addActionBtn(a,'💎 報讀精讀班 (-$450, +2.0分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.0,stam:-15,days:15},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
-    addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15},'你拎咗份免費試題冊返去自己研究。'));
+    addActionBtn(a,'💎 報讀精讀班 (-$450, +2.0分, -15精神)',()=>{state.tutorCount++;state.pastPaperCount++;if(state.tags.has('ECON_POOR')&&!state.tags.has('ACT_PARTTIME'))addTag('ACT_TUTOR_DEBT','💸使屋企錢補習');executeTurn({money:-450,score:2.0,stam:-15,days:15,isStudy:true},'補習天王嘅拆題框架令你分數大幅躍升！')},state.money<450);
+    addActionBtn(a,'👀 拎免費試題冊 (+1.0分, -10精神)',()=>executeTurn({score:1.0,stam:-10,days:15,isStudy:true},'你拎咗份免費試題冊返去自己研究。'));
   }else if(b.id==='SHOP'){
     d.innerText='來到【便利店與快餐店】。(消耗 15 日)';
     addActionBtn(a,'☕ 飲齋啡通宵溫書 (-$40, +0.5分, +5精神, -5健康)',()=>executeTurn({money:-40,score:0.5,stam:5,hp:-5,happy:-1,days:15},'齋啡頂住眼瞓，但心跳加速、胃部隱隱作痛……'),state.money<60);
@@ -805,8 +835,9 @@ const NEGATIVE_EVENTS = [
 function showEvent(evt){
   sfxAlert();
   if(evt.id && NEGATIVE_EVENTS.includes(evt.id)){
-    modifyStats({happy:-5});
+    modifyStats({happy:-5, hp: state.willpower < 35 ? -3 : 0});
   }
+
   document.getElementById('event-title').innerText=evt.title;document.getElementById('event-desc').innerText=typeof evt.desc==='function'?evt.desc():evt.desc;
   const b=document.getElementById('event-choices');b.innerHTML='';
   evt.choices.forEach(c=>{const lk=(c.reqTag&&!state.tags.has(c.reqTag))||(c.reqMoney&&state.money<c.reqMoney)||(c.reqWill&&state.willpower<c.reqWill),btn=document.createElement('button');btn.className='pkmn-btn';btn.disabled=lk;btn.innerHTML=`<span class="pkmn-arrow">▶</span><div>${typeof c.text==='function'?c.text():c.text}${lk?' <span style="color:#dc2626;font-size:10px">(條件未足)</span>':''}</div>`;btn.onclick=()=>c.effect();b.appendChild(btn)});
