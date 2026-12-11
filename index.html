@@ -241,26 +241,26 @@ const state={
 
 const FAMILY_POOLS={
   econ:[
-    {tag:'ECON_POOR',weight:49,probLabel:'全港約 49%',initMoney:120,allowance:0,titlePart:'基層拮据',descPart:'屋企經濟緊絀（開局 $120，無定期零用錢），補習同升學開支要靠自己精打細算或兼職賺取。',happyMod:-4,hpMod:-8,stamMod:-5,scoreMod:-.5},
+    {tag:'ECON_POOR',weight:49,probLabel:'全港約 49%',initMoney:120,allowance:0,titlePart:'基層拮据',descPart:'開局 $120 且無定期零用，升學同補習開支要靠自己精打細算。',happyMod:-4,hpMod:-8,stamMod:-5,scoreMod:-.5},
     {tag:'ECON_MIDDLE',weight:41,probLabel:'全港約 41%',initMoney:650,allowance:300,titlePart:'中產小康',descPart:'家境尚算平穩（開局 $650），足以應付基本溫書參考書開支。',happyMod:0,hpMod:0,stamMod:0,scoreMod:0},
     {tag:'ECON_RICH',weight:10,probLabel:'全港約 10%',initMoney:2800,allowance:900,titlePart:'優渥富裕',descPart:'物質資源充裕（開局 $2,800），補習天王課程同參考書唔使愁。',happyMod:5,hpMod:8,stamMod:5,scoreMod:1.5}
   ],
   style:[
-    {tag:'STYLE_HELICOPTER',weight:26,badge:'高壓干預型',allowMult:.6,titlePart:'直昇機監控家庭',descPart:'父母對你嘅前途極度焦慮，習慣事事干預並嚴控零用錢，隨時突擊檢查你嘅進度同 JUPAS 志願。',happyMod:-7,willMod:-15,stamMod:-10},
-    {tag:'STYLE_PRAGMATIC',weight:28,badge:'務實導向型',allowMult:1.0,titlePart:'講求實際家庭',descPart:'父母作風務實，唔會盲目逼你讀神科，但非常重視你將來養唔養得起自己。',happyMod:0,willMod:0,stamMod:0},
-    {tag:'STYLE_LEGACY',weight:14,badge:'期望包袱型',allowMult:1.0,titlePart:'重視面子傳統家庭',descPart:'屋企人好在意親戚世叔伯點睇你入邊間大學、讀邊科，無形期望重如泰山。',happyMod:-4,willMod:-10,stamMod:-5},
-    {tag:'STYLE_SUPPORTIVE',weight:18,badge:'開明支持型',allowMult:1.2,titlePart:'開明體諒家庭',descPart:'父母尊重你嘅個人志向，深信行行出狀元，會喺背後默默支持你。',happyMod:8,willMod:12,stamMod:8},
-    {tag:'STYLE_NEGLECT',weight:14,badge:'冷漠放任型',allowMult:.5,titlePart:'各自顧各自冷漠家庭',descPart:'父母對你嘅學業同選科完全不聞不問，零干預亦零情緒價值，全靠你自己硬撐。',happyMod:-8,willMod:-5,stamMod:-6}
+    {tag:'STYLE_HELICOPTER',weight:26,badge:'高壓干預型',allowMult:.6,titlePart:'直昇機監控家庭',descPart:'父母對前途極度焦慮並嚴控零用，隨時突擊檢查你嘅進度同 JUPAS。',happyMod:-7,willMod:-15,stamMod:-10},
+    {tag:'STYLE_PRAGMATIC',weight:28,badge:'務實導向型',allowMult:1.0,titlePart:'講求實際家庭',descPart:'父母唔逼你讀神科，但非常重視學科出路同將來養唔養得起自己。',happyMod:0,willMod:0,stamMod:0},
+    {tag:'STYLE_LEGACY',weight:14,badge:'期望包袱型',allowMult:1.0,titlePart:'重視面子傳統家庭',descPart:'屋企人好在意親戚點睇你入邊間大學、讀邊科，無形期望重如泰山。',happyMod:-4,willMod:-10,stamMod:-5},
+    {tag:'STYLE_SUPPORTIVE',weight:18,badge:'開明支持型',allowMult:1.2,titlePart:'開明體諒家庭',descPart:'父母尊重你嘅個人志向，深信行行出狀元，會喺背後默默支持。',happyMod:8,willMod:12,stamMod:8},
+    {tag:'STYLE_NEGLECT',weight:14,badge:'冷漠放任型',allowMult:.5,titlePart:'各自顧各自冷漠家庭',descPart:'父母對你嘅學業同選科不聞不問，零干預亦零情緒價值，全靠自己硬撐。',happyMod:-8,willMod:-5,stamMod:-6}
   ],
   env:[
-    {tag:'ENV_CROWDED',weight:35,descPart:'屋企空間狹窄嘈吵，喺屋企好難專心溫書。',happyMod:-5,hpMod:-6,stamMod:-8},
-    {tag:'ENV_NORMAL',weight:45,descPart:'居住環境一般，有基本書檯可以溫習。',happyMod:0,hpMod:0,stamMod:0},
-    {tag:'ENV_SPACIOUS',weight:20,descPart:'你有自己嘅寧靜大房，喺屋企溫書效率相當唔錯。',happyMod:5,hpMod:5,stamMod:8}
+    {tag:'ENV_CROWDED',weight:35,descPart:'🏠 狹窄嘈吵（在家溫書低效）',happyMod:-5,hpMod:-6,stamMod:-8},
+    {tag:'ENV_NORMAL',weight:45,descPart:'🏠 環境一般（有基本書檯）',happyMod:0,hpMod:0,stamMod:0},
+    {tag:'ENV_SPACIOUS',weight:20,descPart:'🏠 寧靜大房（在家溫書加成）',happyMod:5,hpMod:5,stamMod:8}
   ],
   dyn:[
-    {tag:'DYN_HARMONY',weight:52,descPart:'',happyMod:4,willMod:0,hpMod:4},
-    {tag:'DYN_SIBLING',weight:30,descPart:'加上屋企有細佬要照顧，間中要分心處理家務。',happyMod:-1,willMod:5,stamMod:-6},
-    {tag:'DYN_SINGLE',weight:18,descPart:'父母工時長少在家，你比同齡人更早學識獨立。',happyMod:-2,willMod:8,hpMod:-5}
+    {tag:'DYN_HARMONY',weight:52,descPart:'✨ 家庭關係平穩',happyMod:4,willMod:0,hpMod:4},
+    {tag:'DYN_SIBLING',weight:30,descPart:'👶 需照顧弟妹',happyMod:-1,willMod:5,stamMod:-6},
+    {tag:'DYN_SINGLE',weight:18,descPart:'🔑 父母工時長・自理獨立',happyMod:-2,willMod:8,hpMod:-5}
   ]
 };
 
@@ -551,7 +551,8 @@ addPlayCount();
   const envWeights=econ.tag==='ECON_POOR'?[60,35,5]:(econ.tag==='ECON_RICH'?[0,25,75]:[10,65,25]);
   const env=weightedRandomPick(FAMILY_POOLS.env.map((e,i)=>({...e,weight:envWeights[i]})));
   state.subjectLoad=load;
-  const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart,env.descPart,dyn.descPart].filter(Boolean).join(' ');
+  const title=`【${econ.titlePart}・${style.titlePart}】`,narrative=[econ.descPart,style.descPart].filter(Boolean).join('');
+  const envDynBadges=[env.descPart,dyn.descPart].filter(Boolean).map(t=>`<span style="display:inline-block;background:#e2e8f0;color:#1e293b;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:700;margin:0 4px 4px 0">${t}</span>`).join('');
   state.family={econ,style,env,dyn,archetype:{badge:style.badge,title,narrative}};
   state.score=Number(Math.max(10,Math.min(18,13.5+(econ.scoreMod||0)+(load.scoreMod||0))).toFixed(1));
   state.willpower=Math.max(35,Math.min(70,50+(style.willMod||0)+(dyn.willMod||0)));
@@ -560,7 +561,7 @@ addPlayCount();
   state.money=econ.initMoney;state.happiness=Math.max(45,Math.min(80,62+econ.happyMod+style.happyMod+env.happyMod+dyn.happyMod));
   [econ.tag,style.tag,env.tag,dyn.tag].forEach(t=>state.tags.add(t));state.tagLabels['FAMILY_ARCHETYPE']=title.replace(/【|】/g,'');state.tags.add('FAMILY_ARCHETYPE');addTag(load.id,`📚${load.name.split('（')[0]}`);
   const allowAmt=Math.round(econ.allowance*style.allowMult);
-  document.getElementById('family-archetype-display').innerHTML=`<div><span class="archetype-badge">${style.badge}</span><span class="archetype-prob">入息階層機率：${econ.probLabel}</span></div><div class="archetype-title">${title}</div><div style="font-size:12px;color:#334155;line-height:1.45;margin-bottom:6px">${narrative}</div><div style="background:#e0f2fe;border:1px solid #0284c7;border-radius:4px;padding:5px 7px;font-size:11px;color:#0369a1;font-weight:700">📚 選修：${load.name} ｜ 💰 每30日零用錢：$${allowAmt}</div>`;
+  document.getElementById('family-archetype-display').innerHTML=`<div><span class="archetype-badge">${style.badge}</span><span class="archetype-prob">入息階層機率：${econ.probLabel}</span></div><div class="archetype-title">${title}</div><div style="font-size:11.5px;color:#334155;line-height:1.4;margin-bottom:5px">${narrative}</div><div style="margin-bottom:4px">${envDynBadges}</div><div style="background:#e0f2fe;border:1px solid #0284c7;border-radius:4px;padding:5px 7px;font-size:11px;color:#0369a1;font-weight:700">📚 選修：${load.name} ｜ 💰 每30日零用錢：$${allowAmt}</div>`;
   switchView('setup-view');
 }
 
